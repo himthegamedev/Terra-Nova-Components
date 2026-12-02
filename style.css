@@ -1,12 +1,10 @@
-/* =========================================================
-   ROOT VARIABLES
-   ========================================================= */
+/* Shared design tokens used across the site. */
 
 :root {
 
     --bg-dark: #111111;
 
-    /* Same black used by mobile sticky navigation */
+    /* Keep the desktop sticky header consistent with the mobile navigation. */
     --nav-bg: rgba(20, 20, 20, 0.96);
 
     --panel-red: rgb(134, 5, 5);
@@ -31,9 +29,7 @@
 }
 
 
-/* =========================================================
-   RESET
-   ========================================================= */
+/* Establish consistent box sizing and smooth in-page navigation. */
 
 * {
     box-sizing: border-box;
@@ -66,7 +62,6 @@ body {
 
     overflow-x: hidden;
 }
-
 
 p {
     font-size: var(--body-size) !important;
@@ -123,9 +118,7 @@ img {
 }
 
 
-/* =========================================================
-   DESKTOP NAVIGATION
-   ========================================================= */
+/* Desktop header layout, navigation links, and quote action. */
 
 .Nav {
     position: fixed;
@@ -183,7 +176,7 @@ img {
 
     width: auto;
 
-    height: 58px;
+    height: 46px;
 
     object-fit: contain;
 }
@@ -203,7 +196,7 @@ img {
 
     align-items: center;
 
-    justify-content: center;
+    justify-content: space-between;
 
     height: 50px;
 
@@ -258,9 +251,7 @@ img {
 }
 
 
-/* =========================================================
-   HAMBURGER
-   ========================================================= */
+/* Hamburger icon shown when the desktop navigation is hidden. */
 
 .hamburger-button {
     display: none;
@@ -317,28 +308,266 @@ img {
 }
 
 
-/* =========================================================
-   MOBILE MENU
-   ========================================================= */
+/* Collapsible navigation links for small screens. */
 
 .mobile-menu {
     display: none;
 }
 
 
-/* =========================================================
-   MOBILE BOTTOM QUOTE BAR
-   DEFAULT = HIDDEN
-   ========================================================= */
+/* Hidden by default; the mobile breakpoint displays the fixed action bar. */
 
 #mobile-quote-bar {
     display: none;
 }
 
 
-/* =========================================================
-   HERO
-   ========================================================= */
+/* Full-screen hero video and its overlay content. */
+
+.thorndale-hero {
+    min-height: 833px;
+
+    padding: 160px 24px 80px;
+
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.68)),
+        url('Images/overheadview.webp') center / cover no-repeat;
+}
+
+
+.thorndale-hero-content {
+    width: min(1093px, 100%);
+
+    margin: 0 auto;
+}
+
+
+.thorndale-hero-content > h1 {
+    max-width: 1000px;
+
+    margin: 0;
+
+    text-align: left;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: clamp(2.2rem, 5vw, 3.1rem);
+
+    line-height: 1.12;
+}
+
+
+.thorndale-hero-intro {
+    max-width: 700px;
+
+    margin: 20px 0 0;
+
+    line-height: 1.8;
+}
+
+
+.thorndale-brand-transition {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 32px;
+
+    width: min(900px, 100%);
+
+    min-height: 250px;
+
+    margin-top: 40px;
+
+    padding: 28px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+
+.thorndale-former-brands {
+    display: flex;
+
+    flex: 1;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+
+.thorndale-brand {
+    display: flex;
+
+    flex: 1;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 16px;
+
+    min-width: 0;
+
+    margin: 0;
+
+    text-align: center;
+}
+
+
+.thorndale-brand img {
+    display: block;
+
+    width: min(210px, 100%);
+
+    height: 132px;
+
+    object-fit: contain;
+}
+
+
+.thorndale-brand figcaption {
+    font-size: 0.9rem;
+}
+
+
+.thorndale-brand-plus {
+    font-size: 1.75rem;
+}
+
+
+.thorndale-brand-arrow {
+    flex: 0 0 44px;
+
+    width: 44px;
+
+    height: 24px;
+}
+
+
+.thorndale-new-brand img {
+    width: min(260px, 100%);
+
+    height: 156px;
+
+    padding: 12px 20px;
+}
+
+
+.thorndale-hero-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 32px;
+
+    margin-top: 36px;
+}
+
+
+.thorndale-hero-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 15px 30px;
+
+    background: rgb(205, 20, 20);
+
+    color: white;
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+.thorndale-hero-button:hover,
+.thorndale-hero-button:focus-visible {
+    background: rgb(240, 30, 30);
+}
+
+
+.thorndale-hero-link {
+    color: white;
+
+    text-underline-offset: 5px;
+}
+
+
+.thorndale-hero-link span {
+    display: inline;
+
+    margin-left: 8px;
+}
+
+
+.thorndale-faq {
+    min-height: 100vh;
+
+    padding: 150px 24px 80px;
+
+    background: #111;
+}
+
+
+.thorndale-faq-content {
+    width: min(900px, 100%);
+
+    margin: 0 auto;
+}
+
+
+.thorndale-faq-content > h2 {
+    margin: 0 0 32px;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: clamp(2rem, 5vw, 3rem);
+
+    text-align: center;
+}
+
+
+.thorndale-faq-item {
+    padding: 24px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+.thorndale-faq-item h3 {
+    margin: 0 0 10px;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 1.25rem;
+}
+
+
+.thorndale-faq-item p {
+    margin: 0;
+
+    line-height: 1.6;
+}
+
+
+.thorndale-faq-item a {
+    color: var(--text-light);
+
+    text-decoration: underline;
+}
+
 
 .partial-background {
     position: relative;
@@ -405,9 +634,7 @@ img {
 }
 
 
-/* =========================================================
-   HERO LOGO
-   ========================================================= */
+/* Hero logo fade and its transition into the header logo. */
 
 .hero-logo {
     display: flex;
@@ -433,9 +660,7 @@ img {
 }
 
 
-/* =========================================================
-   PRODUCT PREVIEW
-   ========================================================= */
+/* Rotating product headings and their summary text. */
 
 .product-preview {
     display: flex;
@@ -528,9 +753,7 @@ img {
 }
 
 
-/* =========================================================
-   LEARN MORE
-   ========================================================= */
+/* Secondary call-to-action below the product preview. */
 
 .links {
     display: flex;
@@ -579,9 +802,7 @@ img {
 }
 
 
-/* =========================================================
-   GENERAL TEXT
-   ========================================================= */
+/* Shared typography for body copy and supporting text. */
 
 .section-heading {
     margin: 0;
@@ -603,6 +824,26 @@ img {
     letter-spacing: 0.08em;
 }
 
+
+.small-section-heading {
+    margin: 22px 0 14px;
+
+    color: white;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 1.4rem;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    text-align: center;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.08em;
+}
 
 .card-heading {
     font-family: 'Montserrat', sans-serif;
@@ -636,9 +877,7 @@ img {
 }
 
 
-/* =========================================================
-   SPACERS
-   ========================================================= */
+/* Decorative spacing between major home-page sections. */
 
 .section-spacer {
     width: 100%;
@@ -650,9 +889,7 @@ img {
 }
 
 
-/* =========================================================
-   MANUFACTURING
-   ========================================================= */
+/* Manufacturing section layout and service descriptions. */
 
 .manufacturing {
     display: flex;
@@ -709,9 +946,7 @@ img {
 }
 
 
-/* =========================================================
-   CAPABILITIES ICONS
-   ========================================================= */
+/* Icons used to summarize manufacturing capabilities. */
 
 .capabilities-img {
     display: grid;
@@ -760,7 +995,7 @@ img {
 .capabilities-description {
     max-width: 700px;
 
-    margin: 24px auto 0;
+    margin: 24px auto 18px;
 
     text-align: center;
 }
@@ -809,9 +1044,7 @@ img {
 }
 
 
-/* =========================================================
-   PRODUCTS
-   ========================================================= */
+/* Product cards for wall, roof, and floor systems. */
 
 .prod-info {
     display: flex;
@@ -819,6 +1052,8 @@ img {
     justify-content: center;
 
     width: 100%;
+
+    margin-top: 0;
 
     gap: 36px;
 }
@@ -918,9 +1153,7 @@ img {
 }
 
 
-/* =========================================================
-   CANADA
-   ========================================================= */
+/* Canada graphic used in the service-area presentation. */
 
 .canada {
     color: rgb(205, 20, 20);
@@ -944,9 +1177,28 @@ img {
 }
 
 
-/* =========================================================
-   LOCATIONS
-   ========================================================= */
+.installation-services {
+    padding: 24px 20px 40px;
+
+    text-align: center;
+}
+
+
+.installation-services h2 {
+    margin: 0 0 12px;
+}
+
+
+.installation-services p {
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    line-height: 1.6;
+}
+
+
+/* Facility section introduction, card grid, and address link. */
 
 .locations {
     width: 100%;
@@ -988,6 +1240,13 @@ img {
 }
 
 
+.locations-facility-link {
+    display: inline-block;
+
+    margin-top: 24px;
+}
+
+
 .list-items {
     text-align: left;
 }
@@ -1000,9 +1259,7 @@ img {
 }
 
 
-/* =========================================================
-   LOCATION BOXES
-   ========================================================= */
+/* Card sizing and hover treatment for facility photos. */
 
 .locations-grid {
     display: grid;
@@ -1045,9 +1302,7 @@ img {
 }
 
 
-/* =========================================================
-   LOCATION IMAGES
-   ========================================================= */
+/* Crop facility images to a consistent card size. */
 
 .location-image {
     width: 100%;
@@ -1077,9 +1332,7 @@ img {
 }
 
 
-/* =========================================================
-   LOCATION TITLE
-   ========================================================= */
+/* Facility names displayed inside location cards. */
 
 .location-card h3 {
     margin: 0;
@@ -1094,9 +1347,7 @@ img {
 }
 
 
-/* =========================================================
-   WHY CHOOSE US
-   ========================================================= */
+/* Introductory copy above the company gallery. */
 
 .gallery-header {
     padding: 50px 20px 30px;
@@ -1118,9 +1369,7 @@ img {
 }
 
 
-/* =========================================================
-   GALLERY
-   ========================================================= */
+/* Horizontal company photo gallery and its controls. */
 
 .gallery {
     width: 100%;
@@ -1201,9 +1450,7 @@ img {
 }
 
 
-/* =========================================================
-   CONTACT
-   ========================================================= */
+/* Contact details, facility addresses, and quote actions. */
 
 .contact-page {
     background: var(--bg-dark);
@@ -1286,13 +1533,15 @@ img {
 
     z-index: 2;
 
-    display: flex;
+    display: grid;
 
-    align-items: center;
+    align-items: start;
 
-    justify-content: space-between;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    gap: 60px;
+    column-gap: 60px;
+
+    row-gap: 20px;
 
     width: 100%;
 
@@ -1301,11 +1550,103 @@ img {
 
 
 .contact-details {
-    flex: 1;
+    max-width: 100%;
 
     color: white;
 
     text-align: left;
+}
+
+
+.contact-info-column {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 16px;
+
+    max-width: 100%;
+
+    color: white;
+
+    text-align: left;
+}
+
+
+.contact-copyright {
+    grid-column: 1;
+
+    margin: 0;
+
+    text-align: left;
+}
+
+
+.contact-information {
+    min-width: 0;
+}
+
+
+.contact-logo {
+    display: block;
+
+    width: min(220px, 100%);
+
+    height: auto;
+
+    margin: 0 auto 16px;
+}
+
+
+.footer-quote-card {
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+
+.footer-quote-card h3 {
+    margin: 0 0 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+
+.contact-details.location-addresses {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-content: flex-start;
+
+    text-align: left;
+}
+
+
+.location-addresses > .body-text {
+    flex: 0 0 50%;
+
+    box-sizing: border-box;
+}
+
+.location-phone {
+    display: block;
+}
+
+.location-phone + br {
+    display: none;
+}
+
+
+.location-addresses strong {
+    font-size: 1.2em;
 }
 
 
@@ -1319,89 +1660,50 @@ img {
 }
 
 
-.email-form {
+.contact-cta {
     display: flex;
 
-    flex-direction: column;
+    flex: 0 0 auto;
 
-    width: min(600px, 100%);
+    align-items: center;
 
-    gap: 12px;
+    justify-content: center;
 
-    padding: 40px;
+    width: 170px;
 
-    border: 1px solid rgba(255, 255, 255, 0.35);
-
-    border-radius: 12px;
-
-    background: rgba(0, 0, 0, 0.55);
-
-    color: white;
-}
-
-
-.email-form h2 {
-    margin: 0 0 8px;
-}
-
-
-.email-form label {
-    font-family: 'Montserrat', sans-serif;
-
-    font-weight: 600;
-}
-
-
-.email-form input {
-    width: 100%;
-
-    min-height: 44px;
-
-    padding: 10px;
-
-    border: 1px solid rgba(255, 255, 255, 0.45);
-
-    border-radius: 6px;
-
-    background: white;
-
-    color: black;
-
-    font: inherit;
-}
-
-
-.email-form button {
-    align-self: flex-start;
-
-    margin-top: 8px;
-
-    padding: 12px 22px;
+    height: 50px;
 
     border: 0;
 
-    border-radius: 6px;
+    border-radius: 10px;
 
-    background: rgba(0, 0, 0, 0.55);
+    background: #000;
 
     color: white;
 
     font-family: 'Montserrat', sans-serif;
 
-    font-weight: 700;
+    font-size: 1rem;
 
-    cursor: pointer;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 
-.email-form button:hover {
-    background: rgba(0, 0, 0, 0.8);
+.contact-cta:hover,
+.contact-cta:focus-visible {
+    background: #333;
+
+    transform: scale(1.05);
 }
 
 
-/* =========================================================
-   TABLET
-   ========================================================= */
+/* Layout adjustments for tablet-sized screens. */
 
 @media (max-width: 1024px) {
 
@@ -1462,7 +1764,7 @@ img {
 
 
     .contact {
-        flex-direction: column;
+        grid-template-columns: 1fr;
 
         align-items: center;
 
@@ -1473,14 +1775,33 @@ img {
     .contact-details {
         width: min(600px, 100%);
 
+        max-width: 100%;
+
+        text-align: center;
+    }
+
+    .contact-info-column {
+        width: min(600px, 100%);
+
+        max-width: 100%;
+
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .contact-copyright {
+        grid-column: 1;
+
+        justify-self: center;
+
         text-align: center;
     }
 
 
-    .email-form {
-        width: min(600px, 100%);
+    .contact-cta {
+        align-self: center;
     }
-
 
     .locations-grid {
         grid-template-columns:
@@ -1497,16 +1818,12 @@ img {
 }
 
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
+/* Mobile header, menu, fixed actions, and stacked page layouts. */
 
 @media screen and (max-width: 767px) {
 
 
-    /* -----------------------------------------------------
-       MOBILE VARIABLES
-       ----------------------------------------------------- */
+    /* Set compact heights for fixed mobile navigation controls. */
 
     :root {
 
@@ -1517,16 +1834,9 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       BODY
-       ----------------------------------------------------- */
-
     body {
 
-        /*
-         * Prevent the fixed bottom navigation
-         * from covering the final content.
-         */
+        /* Reserve space for the fixed bottom navigation. */
 
         padding-bottom:
             var(--mobile-quote-height) !important;
@@ -1534,10 +1844,12 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       TOP MOBILE NAVIGATION
-       ----------------------------------------------------- */
+    body.quote-page {
+        padding-bottom: 0 !important;
+    }
 
+
+    /* Keep the main navigation fixed above the page content. */
     .Nav {
 
         position: fixed !important;
@@ -1563,11 +1875,7 @@ img {
 
         padding: 0 14px;
 
-        /*
-         * THIS IS THE NORMAL MOBILE NAV
-         * BACKGROUND.
-         */
-
+        /* Use a translucent background over the hero content. */
         background:
             rgba(20, 20, 20, 0.25) !important;
 
@@ -1601,7 +1909,7 @@ img {
 
         width: auto;
 
-        height: 45px;
+        height: 36px;
 
         object-fit: contain;
 
@@ -1624,10 +1932,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       MOBILE MENU
-       ----------------------------------------------------- */
-
+    /* Position the expandable menu directly below the fixed header. */
     .mobile-menu {
 
         position: fixed;
@@ -1712,10 +2017,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       MOBILE STICKY GET A QUOTE BAR
-       ----------------------------------------------------- */
-
+    /* Keep the quick links visible at the bottom of small screens. */
     #mobile-quote-bar {
 
         position: fixed !important;
@@ -1732,7 +2034,7 @@ img {
 
         align-items: center;
 
-        justify-content: center;
+        justify-content: space-between;
 
         width: 100vw !important;
 
@@ -1741,13 +2043,11 @@ img {
 
         margin: 0 !important;
 
-        padding: 10px !important;
+        gap: 8px;
 
-        /*
-         * EXACT SAME BLACK AS THE TOP
-         * MOBILE NAVIGATION.
-         */
+        padding: 8px !important;
 
+        /* Match the bottom bar to the mobile header background. */
         background:
             rgba(20, 20, 20, 0.96) !important;
 
@@ -1762,11 +2062,8 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       MOBILE GET A QUOTE BUTTON
-       ----------------------------------------------------- */
-
-    #mobile-quote-button {
+    /* Give each mobile action a clear, equal-width tap target. */
+    #mobile-quote-bar .mobile-sticky-link {
 
         display: flex !important;
 
@@ -1774,7 +2071,9 @@ img {
 
         justify-content: center !important;
 
-        width: 100% !important;
+        flex: 1 1 0;
+
+        min-width: 0;
 
         height: 64px !important;
 
@@ -1786,24 +2085,23 @@ img {
 
         border-radius: 10px !important;
 
-        background:
-            rgb(205, 20, 20) !important;
+        background: #292929;
 
         color: #ffffff !important;
 
         font-family: 'Montserrat', sans-serif !important;
 
-        font-size: 1.2rem !important;
+        font-size: 0.72rem !important;
 
         font-weight: 800 !important;
 
-        line-height: 1 !important;
+        line-height: 1.2 !important;
 
         text-align: center !important;
 
         text-decoration: none !important;
 
-        letter-spacing: 0.03em;
+        letter-spacing: 0.01em;
 
         cursor: pointer !important;
 
@@ -1814,10 +2112,21 @@ img {
     }
 
 
-    #mobile-quote-button:hover {
+    #mobile-quote-button {
 
         background:
-            rgb(240, 30, 30) !important;
+            rgb(205, 20, 20) !important;
+
+    }
+
+    #mobile-quote-bar .mobile-sticky-link:not(#mobile-quote-button):hover {
+        background: #444;
+    }
+
+
+    #mobile-quote-button:hover {
+
+        background: rgb(240, 30, 30) !important;
 
     }
 
@@ -1832,10 +2141,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       HERO
-       ----------------------------------------------------- */
-
+    /* Fit the hero video and its content to a narrow viewport. */
     .partial-background {
 
         width: 100%;
@@ -1897,10 +2203,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       PRODUCT PREVIEW
-       ----------------------------------------------------- */
-
+    /* Stack product preview controls on small screens. */
     .product-preview {
 
         width:
@@ -1959,10 +2262,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       LEARN MORE
-       ----------------------------------------------------- */
-
+    /* Keep the secondary call-to-action centered on mobile. */
     .links {
 
         margin-top: 16px;
@@ -1981,10 +2281,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       SPACER
-       ----------------------------------------------------- */
-
+    /* Reduce decorative spacing on small screens. */
     .hero-to-products {
 
         height: 50px;
@@ -1992,10 +2289,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       MANUFACTURING
-       ----------------------------------------------------- */
-
+    /* Stack manufacturing content for narrow layouts. */
     .manufacturing {
 
         width: 100%;
@@ -2027,10 +2321,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       CAPABILITY ICONS
-       ----------------------------------------------------- */
-
+    /* Reflow capability icons into a mobile-friendly grid. */
     .capabilities-img {
 
         display: grid !important;
@@ -2145,10 +2436,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       PRODUCTS
-       ----------------------------------------------------- */
-
+    /* Stack product cards and their descriptions on mobile. */
     .prod-info {
 
         display: grid;
@@ -2213,10 +2501,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       CANADA
-       ----------------------------------------------------- */
-
+    /* Scale the service-area graphic to fit the viewport. */
     .canada {
 
         font-size: 1rem;
@@ -2233,10 +2518,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       LOCATIONS
-       ----------------------------------------------------- */
-
+    /* Keep location cards readable in a single-column layout. */
     .locations {
 
         padding: 50px 16px;
@@ -2298,10 +2580,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       SECTION HEADINGS
-       ----------------------------------------------------- */
-
+    /* Scale section headings for small screens. */
     .section-heading {
 
         font-size: 1.4rem;
@@ -2311,10 +2590,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       WHY CHOOSE US
-       ----------------------------------------------------- */
-
+    /* Keep the company introduction legible on mobile. */
     .gallery-header {
 
         padding: 55px 20px 25px;
@@ -2392,10 +2668,7 @@ img {
     }
 
 
-    /* -----------------------------------------------------
-       CONTACT
-       ----------------------------------------------------- */
-
+    /* Stack contact details and actions on small screens. */
     .redbox {
 
         min-height: auto;
@@ -2441,13 +2714,13 @@ img {
 
     .contact {
 
-        display: flex;
+        display: grid;
 
         align-items: center;
 
         justify-content: center;
 
-        flex-direction: column;
+        grid-template-columns: 1fr;
 
         gap: 30px;
 
@@ -2459,6 +2732,39 @@ img {
     .contact-details {
 
         width: 100%;
+
+        max-width: 100%;
+
+        text-align: center;
+
+    }
+
+
+    .contact-info-column {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        align-items: center;
+
+        text-align: center;
+
+    }
+
+    .contact-cta {
+
+        align-self: center;
+
+        margin-inline: auto;
+
+    }
+
+    .contact-copyright {
+
+        grid-column: 1;
+
+        justify-self: center;
 
         text-align: center;
 
@@ -2480,37 +2786,23 @@ img {
 
     }
 
+    .location-addresses > .body-text {
 
-    .email-form {
-
-        order: -1;
-
-        width: 100%;
-
-        padding: 26px 20px;
+        flex-basis: 100%;
 
     }
 
+    .location-addresses a[href^="tel:"] {
 
-    .email-form h2 {
-
-        font-size: 1.4rem;
-
-    }
-
-
-    .email-form input {
-
-        min-height: 46px;
+        display: block;
 
     }
+
 
 }
 
 
-/* =========================================================
-   MOBILE LANDSCAPE
-   ========================================================= */
+/* Adjust navigation and hero content for mobile landscape screens. */
 
 @media screen and (max-width: 767px)
     and (orientation: landscape) {
@@ -2638,10 +2930,7 @@ img {
 }
 
 
-/* =========================================================
-   DESKTOP SAFETY RULE
-   MAKE ABSOLUTELY SURE THE MOBILE BAR IS HIDDEN
-   ========================================================= */
+/* Ensure the fixed mobile quote bar stays hidden on desktop. */
 
 @media screen and (min-width: 768px) {
 
@@ -2650,11 +2939,11 @@ img {
         display: none !important;
 
     }
-        .nav-logo {
+    .nav-logo {
 
         width: auto;
 
-        height: 58px;
+        height: 46px;
 
         object-fit: contain;
 
@@ -2663,9 +2952,7 @@ img {
 }
 
 
-/* =========================================================
-   SCROLL-IN BOX ANIMATION
-   ========================================================= */
+/* Reveal cards as they enter view and stagger the animation across each grid. */
 
 .capabilities-content,
 .prod-box,
@@ -2681,8 +2968,6 @@ img {
 }
 
 
-/* Activated by JavaScript */
-
 .capabilities-content.show,
 .prod-box.show,
 .slide.show,
@@ -2693,8 +2978,6 @@ img {
 }
 
 
-/* Stagger the product boxes */
-
 .prod-box:nth-child(2) {
     transition-delay: 0.15s;
 }
@@ -2704,8 +2987,6 @@ img {
     transition-delay: 0.3s;
 }
 
-
-/* Stagger the gallery boxes */
 
 .slide:nth-child(2) {
     transition-delay: 0.15s;
@@ -2722,8 +3003,6 @@ img {
 }
 
 
-/* Stagger the location boxes */
-
 .location-card:nth-child(2) {
     transition-delay: 0.15s;
 }
@@ -2733,9 +3012,6 @@ img {
     transition-delay: 0.3s;
 }
 
-
-/* Accessibility: don't animate for users who
-   have requested reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -2751,96 +3027,6 @@ img {
 
     }
 
-}
-.form-success-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 24px;
-
-    background: rgba(0, 0, 0, 0.65);
-}
-
-
-.form-success-modal[hidden] {
-    display: none;
-}
-
-
-.form-success-card {
-    position: relative;
-
-    width: min(100%, 520px);
-
-    padding: 48px 40px 40px;
-
-    background: var(--bg-dark);
-
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-
-.form-success-card h2 {
-    margin: 0 0 16px;
-}
-
-
-.form-success-card p {
-    margin: 0 0 28px;
-
-    line-height: 1.6;
-}
-
-
-.form-success-close {
-    position: absolute;
-
-    top: 12px;
-    right: 16px;
-
-    border: 0;
-    background: transparent;
-    color: rgba(255, 255, 255, 0.75);
-
-    font-size: 32px;
-    line-height: 1;
-
-    cursor: pointer;
-}
-
-
-.form-success-button {
-    padding: 10px 24px;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    border-radius: 999px;
-    background: transparent;
-    color: #ffffff;
-    font: inherit;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.form-success-button:hover,
-.form-success-button:focus-visible {
-    background: #ffffff;
-    color: #1f2933;
-}
-.success-logo{
-    width:125px;
-    height: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-bottom: 20px;
 }
 li{
     justify-content: left;
@@ -2862,4 +3048,67 @@ li{
 }
 .careers-copy{
     justify-content: left;
+}
+
+
+@media (max-width: 760px) {
+    .thorndale-hero {
+        min-height: 0;
+
+        padding: 120px 20px 64px;
+    }
+
+
+    .thorndale-brand-transition {
+        flex-direction: column;
+
+        gap: 18px;
+
+        min-height: 0;
+
+        margin-top: 28px;
+
+        padding: 24px 0;
+    }
+
+
+    .thorndale-former-brands {
+        width: 100%;
+
+        gap: 12px;
+    }
+
+
+    .thorndale-brand img {
+        height: 100px;
+    }
+
+
+    .thorndale-brand-plus {
+        flex: 0 0 auto;
+    }
+
+
+    .thorndale-brand-arrow {
+        transform: rotate(90deg);
+    }
+
+
+    .thorndale-new-brand img {
+        height: 120px;
+    }
+
+
+    .thorndale-hero-actions {
+        flex-wrap: wrap;
+
+        gap: 20px;
+    }
+
+
+    .thorndale-faq {
+        min-height: 0;
+
+        padding: 64px 20px;
+    }
 }
