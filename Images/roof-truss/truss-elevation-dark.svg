@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#111"/>
+  <g fill="none" stroke="#dfc692" stroke-width="10" stroke-linejoin="miter">
+    <path d="M100 650L600 180L1100 650M100 650H1100M600 180V650"/>
+    <path d="M350 430V650M850 430V650M350 430L600 650L850 430"/>
+  </g>
+</svg>

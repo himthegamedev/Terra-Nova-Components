@@ -80,11 +80,15 @@
             );
 
 
+<<<<<<< Updated upstream
         /* -----------------------------------------------
            HAMBURGER MENU
            ----------------------------------------------- */
 
         if (hamburger && mobileMenu) {
+=======
+        if (hamburger && mobileMenu && !mobileMenu.hidden) {
+>>>>>>> Stashed changes
 
             hamburger.addEventListener(
                 'click',

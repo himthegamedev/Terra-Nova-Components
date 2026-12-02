@@ -152,6 +152,16 @@ img {
     backdrop-filter: blur(8px);
 
     -webkit-backdrop-filter: blur(8px);
+
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.Nav.stickyNav {
+    background: var(--nav-bg);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 
@@ -687,6 +697,15 @@ img {
     margin-bottom: 25px;
 
     text-align: center;
+}
+
+.capabilities-page-link {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.capabilities-page-link:hover {
+    color: var(--gold);
 }
 
 
@@ -1560,6 +1579,10 @@ img {
 
         -webkit-backdrop-filter: blur(8px);
 
+    }
+
+    .Nav.stickyNav {
+        background: var(--nav-bg) !important;
     }
 
 

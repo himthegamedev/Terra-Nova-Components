@@ -1,0 +1,161 @@
+.ewp-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.ewp-main .ewp-installation {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 82%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  z-index: -2;
+}
+
+.ewp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #101010 9%, rgb(16 16 16 / 97%) 24%, rgb(16 16 16 / 83%) 40%, transparent 73%);
+}
+
+.ewp-hero-layout {
+  display: grid;
+  align-items: end;
+  min-height: clamp(490px, 73svh, 760px);
+  padding-block: clamp(48px, 6vw, 96px);
+}
+
+.ewp-hero h1 {
+  font-size: clamp(3.5rem, 6.2vw, 6.25rem);
+  line-height: .97;
+}
+
+.ewp-hero .wp-hero-copy > p {
+  max-width: min(41ch, 43vw);
+  color: #f1f1f1;
+  line-height: 1.55;
+}
+
+.ewp-hero .wp-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.ewp-main .wp-text-link { min-height: 44px; }
+
+#mobile-quote-bar[data-hero-visible] { visibility: hidden; }
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .ewp-main .ewp-installation {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 77%;
+    object-position: 52% 49%;
+  }
+
+  .ewp-hero::before {
+    background: linear-gradient(to bottom, transparent 15%, rgb(16 16 16 / 12%) 30%, rgb(16 16 16 / 86%) 51%, #101010 77%);
+  }
+
+  .ewp-hero-layout {
+    min-height: min(790px, calc(100svh - var(--mobile-nav-height)));
+    padding-block: clamp(150px, 30svh, 260px) 30px;
+  }
+
+  .ewp-hero h1 { font-size: clamp(3.1rem, 12vw, 5.5rem); }
+  .ewp-hero .wp-hero-copy > p { max-width: 42ch; }
+  .ewp-hero .wp-actions { gap: 6px 16px; }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .ewp-hero-layout { min-height: 0; padding-block: 32px; }
+  .ewp-hero h1 { font-size: 3rem; }
+}
+
+@media (max-width: 767px) {
+  .ewp-components article {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+    gap: 12px 16px;
+  }
+  .ewp-components article img { height: 64px; margin: 0; }
+  .ewp-components article h3 { margin: 0; }
+  .ewp-components article p { grid-column: 1 / -1; }
+}
+
+@media print {
+  .ewp-installation, .ewp-hero::before { display: none; }
+  .ewp-hero-layout { min-height: 0; padding-block: 24px; }
+  .ewp-hero .wp-hero-copy > p { max-width: none; color: #111; }
+}
+
+.ewp-cassettes { max-width: 70ch; }
+.ewp-cassettes .ewp-cassette-drawing {
+  max-width: 480px;
+  margin: clamp(20px, 3vw, 36px) auto;
+}
+
+.ewp-maker {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.ewp-maker img {
+  flex: none;
+  box-sizing: border-box;
+  width: clamp(80px, 15vw, 132px);
+  height: clamp(48px, 8vw, 68px);
+  padding: 6px;
+  object-fit: contain;
+  background: white;
+}
+
+.ewp-components img {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 14vw, 185px);
+  margin-bottom: 24px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.ewp-components img,
+.ewp-cassette-drawing img {
+  display: block;
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+.ewp-main .wp-benefit-list .wp-text-link {
+  margin: 10px 16px 0 0;
+}
+
+.ewp-main .wp-steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.ewp-support {
+  margin-top: 28px;
+}
+
+.ewp-main .wp-close p {
+  max-width: 60ch;
+}
+
+@media print {
+  .ewp-components img,
+  .ewp-cassette-drawing img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+}
+/* Keep process steps unnumbered on this page. */
+.wp-steps li::before { content: none; display: none; }
+

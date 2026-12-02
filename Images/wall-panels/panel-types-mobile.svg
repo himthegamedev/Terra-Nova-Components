@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1700">
+  <rect width="600" height="1700" fill="#111"/>
+  <g fill="none" stroke="#dfc692" stroke-width="8">
+    <path d="M80 500V80H520V500M80 80H520M110 500V80M490 500V80"/>
+    <rect x="210" y="210" width="180" height="290"/>
+    <path d="M80 1050V630H520V1050M80 630H520M110 1050V630M490 1050V630"/>
+    <rect x="210" y="760" width="180" height="290"/>
+    <path d="M80 1600V1180H520V1600M80 1180H520M110 1600V1180M490 1600V1180"/>
+    <rect x="210" y="1310" width="180" height="290"/>
+  </g>
+</svg>
