@@ -98,34 +98,13 @@
   let elapsed = 0, lastTime = null, frame = null;
   let playing = true, inView = !('IntersectionObserver' in window);
   let width = 0, height = 0, pixelRatio = 1;
-  const background = document.createElement('canvas');
-  const bg = background.getContext('2d');
-  if (!bg) return;
-
-  function paintBackground() {
-    background.width = canvas.width; background.height = canvas.height;
-    bg.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    bg.fillStyle = palette.surface; bg.fillRect(0, 0, width, height);
-    bg.strokeStyle = 'rgba(176, 220, 235, .12)'; bg.lineWidth = .7;
-    const grid = Math.max(16, width / 30);
-    bg.beginPath();
-    for (let x = grid; x < width; x += grid) { bg.moveTo(x, 12); bg.lineTo(x, height - 12); }
-    for (let y = grid; y < height; y += grid) { bg.moveTo(12, y); bg.lineTo(width - 12, y); }
-    bg.stroke();
-    bg.strokeStyle = 'rgba(172, 218, 233, .5)'; bg.lineWidth = 1;
-    bg.beginPath();
-    for (const [x, y, dx, dy] of [[14, 14, 1, 1], [width - 14, 14, -1, 1], [14, height - 14, 1, -1], [width - 14, height - 14, -1, -1]]) {
-      bg.moveTo(x + dx * 18, y); bg.lineTo(x, y); bg.lineTo(x, y + dy * 18);
-    }
-    bg.stroke();
-  }
 
   function draw() {
     if (!width || !height) return;
     const index = Math.floor(elapsed / CYCLE_MS) % layouts.length;
     const next = (index + 1) % layouts.length;
     const t = ease(Math.max(0, Math.min(1, (elapsed % CYCLE_MS - HOLD_MS) / MORPH_MS)));
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(background, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(pixelRatio * width / 900, 0, 0, pixelRatio * height / 600, 0, 0);
     for (const [a, b] of pairs[index]) {
       const m = {};
@@ -153,7 +132,7 @@
     pixelRatio = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.max(1, Math.round(width * pixelRatio));
     canvas.height = Math.max(1, Math.round(height * pixelRatio));
-    paintBackground(); draw();
+    draw();
   }
   function animate(now) {
     frame = null;

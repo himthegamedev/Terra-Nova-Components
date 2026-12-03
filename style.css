@@ -699,6 +699,8 @@ img {
 .quick-product-heading {
     flex: 1;
 
+    min-width: 0;
+
     margin: 0;
 
     padding: 0;
@@ -717,7 +719,7 @@ img {
 
     font-weight: 500;
 
-    white-space: nowrap;
+    white-space: normal;
 
     transition:
         color 0.2s ease,
@@ -1094,6 +1096,11 @@ img {
 
     box-shadow:
         0 24px 45px rgba(0, 0, 0, 0.6);
+}
+
+a.prod-box:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
 }
 
 
@@ -2244,7 +2251,7 @@ img {
 
         line-height: 1.2;
 
-        white-space: nowrap;
+        white-space: normal;
 
     }
 

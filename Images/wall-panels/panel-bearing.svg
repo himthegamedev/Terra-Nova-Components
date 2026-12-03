@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
-  <rect width="900" height="600" fill="#111"/>
   <g fill="none" stroke="#dfc692" stroke-width="8">
     <path d="M100 500V180M800 500V180M100 500H800M100 180H800"/>
     <path d="M160 500V180M220 500V180M280 500V180M340 500V180M400 500V180M460 500V180M520 500V180M580 500V180M640 500V180M700 500V180M740 500V180"/>

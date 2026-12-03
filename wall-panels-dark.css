@@ -1,0 +1,24 @@
+.wall-panels-dark-page {
+  color-scheme: dark;
+  --wp-paper: var(--bg-dark);
+  --wp-ink: var(--text-light);
+  --wp-muted: #d0d0d0;
+  --wp-tint: #191919;
+  --wp-rule: #414141;
+  --wp-blue: #1c4b63;
+  background: var(--bg-dark);
+}
+
+.wall-panels-dark-page .wp-options,
+.wall-panels-dark-page .wp-applications,
+.wall-panels-dark-page .wp-faq {
+  background: var(--wp-tint);
+}
+
+.wall-panels-dark-page .wp-hero-grid {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--wp-blue);
+  background-image: linear-gradient(#b0dceb12 1px, transparent 1px), linear-gradient(90deg, #b0dceb12 1px, transparent 1px);
+  background-size: 32px 32px;
+}
