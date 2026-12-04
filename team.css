@@ -1,22 +1,24 @@
 /* Team directory extends the shared site typography, navigation, and footer. */
 .team-page :focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
 .team-page ::selection { background: var(--panel-red); color: var(--text-light); }
-.team-page .nav-logo { opacity: 1; }
+.team-page .nav-logo { opacity: 1 !important; }
 .team-skip { position: fixed; top: -100px; left: 20px; z-index: 10001; padding: 12px 20px; background: var(--bg-dark); }
 .team-skip:focus { top: 12px; }
 .team-main { max-width: 1360px; margin-inline: auto; padding: 160px 40px 96px; }
 .team-main h1 { max-width: 20ch; margin: 0; text-align: left; font-size: clamp(2rem, 4.6vw, 4.25rem); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
 .team-intro { max-width: 65ch; margin: 24px 0 48px; color: var(--text-muted); line-height: 1.65; }
-.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
+.team-section + .team-section { margin-top: clamp(56px, 7vw, 88px); }
+.team-section-heading { margin: 0 0 28px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.2; text-wrap: balance; }
+.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
 .team-member { min-width: 0; }
 .team-portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; background: var(--nav-bg); }
+.team-portrait--contain { object-fit: contain; object-position: center; }
 .team-member-details { padding-top: 24px; }
-.team-member h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.25; }
-.team-title { margin: 0; color: var(--text-muted); line-height: 1.5; }
+.team-member h3 { margin: 0 0 8px; font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.25; }
+.team-title, .team-region { margin: 0; color: var(--text-muted); line-height: 1.5; }
+.team-region { margin-top: 4px; }
 .team-contact { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .25); }
-.team-contact div + div { margin-top: 16px; }
-.team-contact dt { margin-bottom: 4px; font-size: .875rem; color: var(--text-muted); }
-.team-contact dd { margin: 0; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.team-contact { font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
 @media (max-width: 1050px) {
     .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 28px; }
 }
@@ -24,14 +26,15 @@
     .team-main { padding: 128px 20px 64px; }
     .team-intro { margin-bottom: 32px; }
 }
-@media (max-width: 480px) {
-    .team-grid { grid-template-columns: minmax(0, 1fr); }
-}
 
 /* Keep profiles readable on wide phones as well as narrow handsets. */
 @media (max-width: 600px) {
     .team-grid { grid-template-columns: minmax(0, 1fr); }
     .team-member-details { padding-top: 20px; }
+    .team-member h3 { font-size: 1.5rem; overflow-wrap: anywhere; }
+    .team-title { text-wrap: pretty; }
+    .team-contact { margin-top: 20px; padding-top: 16px; }
+    .team-section-heading { margin-bottom: 24px; }
 }
 
 /* The shared header switches to its menu button through tablet widths. */
@@ -79,3 +82,6 @@
     }
     .team-page .contact-details { min-width: 0; overflow-wrap: anywhere; }
 }
+
+.team-contact a { display: inline-block; padding-block: 8px; text-decoration: underline; text-underline-offset: 4px; }
+.team-contact a:hover { color: var(--gold); }

@@ -1,0 +1,50 @@
+body.quote2-page { background: #191919; color: #222; --quote2-red: #8e100b; }
+body.quote2-page .desktop-nav-link,
+body.quote2-page .mobile-menu-link,
+body.quote2-page .desktop-quote-button,
+body.quote2-page .contact-page { color: #fff; }
+body.quote2-page .desktop-nav-link:hover { color: var(--gold); }
+.quote2-main { padding: 148px 20px 72px; }
+.quote2-shell { max-width: 900px; margin: 0 auto; background: #fff; padding: clamp(24px, 5vw, 58px); box-shadow: 0 18px 60px rgba(0,0,0,.18); }
+.quote2-intro { border-bottom: 1px solid #d5d0cc; padding-bottom: 28px; margin-bottom: 8px; }
+.quote2-kicker { color: var(--quote2-red); font: 700 .74rem/1.4 'Plus Jakarta Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px; }
+.quote2-intro h1 { font: 800 clamp(2.2rem, 6vw, 4.25rem)/.98 Montserrat, sans-serif; letter-spacing: -.05em; margin: 0 0 18px; }
+.quote2-intro > p:last-child, .quote2-help { color: #625e5b; max-width: 620px; }
+.quote2-section { padding: 30px 0 34px; border-bottom: 1px solid #d5d0cc; }
+.quote2-section h2 { font: 700 1.1rem/1.2 Montserrat, sans-serif; margin: 0 0 22px; color: #272321; }
+.quote2-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 24px; margin-bottom: 20px; }
+.quote2-grid label, .quote2-section > label { display: block; color: #3e3a37; font: 600 .83rem/1.4 'Plus Jakarta Sans', sans-serif; }
+.quote2-grid input, .quote2-grid select, .quote2-section textarea { display: block; width: 100%; margin-top: 7px; border: 1px solid #bdb7b2; border-radius: 0; background: #fff; color: #222; padding: 12px 13px; font: 400 .98rem/1.4 'Plus Jakarta Sans', sans-serif; min-height: 48px; }
+.quote2-section textarea { resize: vertical; min-height: 105px; margin-bottom: 0; }
+.quote2-grid input:focus, .quote2-grid select:focus, .quote2-section textarea:focus, .quote2-upload:focus-within { outline: 3px solid rgba(142,16,11,.22); outline-offset: 2px; border-color: var(--quote2-red); }
+.quote2-help { margin: -12px 0 24px; font-size: .9rem; }
+.quote2-measurements { align-items: start; }
+.quote2-measure { display: grid; grid-template-columns: minmax(0, 1fr) 108px; gap: 14px; align-items: start; }
+.quote2-diagram { width: 108px; padding: 5px; border: 1px solid #d5d0cc; background: #fff; color: #625e5b; cursor: zoom-in; }
+.quote2-diagram:hover { border-color: var(--quote2-red); color: var(--quote2-red); }
+.quote2-diagram img { display: block; width: 100%; height: 58px; object-fit: contain; }
+.quote2-diagram span { display: block; margin-top: 4px; font: 600 .65rem 'Plus Jakarta Sans', sans-serif; }
+.quote2-image-dialog { width: min(720px, calc(100vw - 32px)); max-width: none; padding: 32px; border: 0; background: #fff; box-shadow: 0 22px 70px rgba(0,0,0,.35); }
+.quote2-image-dialog::backdrop { background: rgba(0,0,0,.72); }
+.quote2-image-dialog img { display: block; width: 100%; max-height: 75vh; object-fit: contain; }
+.quote2-image-dialog p { margin: 12px 0 0; color: #625e5b; font: 600 .85rem 'Plus Jakarta Sans', sans-serif; }
+.quote2-dialog-close { position: absolute; top: 7px; right: 10px; border: 0; background: transparent; color: #333; cursor: pointer; font-size: 2rem; line-height: 1; }
+.quote2-upload { display: block; border: 1px dashed #9d9690; padding: 20px; text-align: center; color: var(--quote2-red); cursor: pointer; font: 700 .9rem 'Plus Jakarta Sans', sans-serif; }
+.quote2-upload input { display: block; margin: 10px auto 0; color: #625e5b; font: 400 .85rem 'Plus Jakarta Sans', sans-serif; }
+.quote2-file-list { margin: 14px 0 0; padding: 0; list-style: none; color: #625e5b; font-size: .85rem; }
+.quote2-file-list li { border-bottom: 1px solid #ece8e5; padding: 7px 0; }
+.quote2-submit-row { display: flex; align-items: center; gap: 18px; padding-top: 30px; }
+.quote2-submit { border: 0; background: var(--quote2-red); color: #fff; padding: 15px 22px; cursor: pointer; font: 700 .86rem Montserrat, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+.quote2-submit:hover { background: #650805; }
+.quote2-submit-row span { color: #625e5b; font-size: .83rem; }
+.quote2-status { padding: 13px 15px; margin: 20px 0 0; background: #f6e4e1; color: #72100b; font-size: .9rem; }
+.quote2-status.success { background: #e8f2e8; color: #225d31; }
+.quote2-confirmation { text-align: center; padding: clamp(48px, 8vw, 104px) clamp(24px, 7vw, 58px); }
+.quote2-confirmation-logo { display: block; width: 240px; max-width: 75%; height: auto; margin: 0 auto 36px; }
+.quote2-confirmation h1 { font: 800 clamp(2.4rem, 7vw, 5rem)/.98 Montserrat, sans-serif; letter-spacing: -.05em; margin: 0 0 18px; }
+.quote2-confirmation-copy { color: #625e5b; max-width: 52ch; margin: 0 auto; }
+.quote2-confirmation-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 24px; margin-top: 34px; }
+.quote2-confirmation-actions a { color: #272321; font: 700 .86rem Montserrat, sans-serif; }
+.quote2-confirmation-actions .quote2-submit { color: #fff; text-decoration: none; }
+@media (max-width: 680px) { .quote2-main { padding: 112px 14px 38px; } .quote2-grid { grid-template-columns: 1fr; } .quote2-measure { grid-template-columns: minmax(0, 1fr) 92px; } .quote2-diagram { width: 92px; } .quote2-image-dialog { padding: 26px 16px 18px; } .quote2-submit-row { align-items: flex-start; flex-direction: column; gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

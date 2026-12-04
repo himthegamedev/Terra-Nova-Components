@@ -343,9 +343,9 @@
     }
 
 
-    /* Crossfades the large hero logo into the navigation logo on scroll. */
+    /* Fades the large hero logo out on scroll. */
 
-    function updateLogoFade() {
+    function updateHeroLogoFade() {
 
         const fadeDistance = 400;
 
@@ -358,28 +358,13 @@
         const largeLogo =
             document.querySelector('.logo-img');
 
-        const navLogo =
-            document.querySelector('.nav-logo');
-
         if (!largeLogo) {
-            if (navLogo) {
-                navLogo.style.opacity = '1';
-            }
-
             return;
         }
 
 
         largeLogo.style.opacity =
             1 - progress;
-
-
-        if (navLogo) {
-
-            navLogo.style.opacity =
-                progress;
-
-        }
 
     }
 
@@ -495,12 +480,12 @@
 
     mobileNavigation();
 
-    updateLogoFade();
+    updateHeroLogoFade();
 
 
     window.addEventListener(
         'scroll',
-        updateLogoFade,
+        updateHeroLogoFade,
         { passive: true }
     );
 

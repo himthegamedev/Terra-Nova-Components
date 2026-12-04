@@ -669,7 +669,7 @@ img {
 
     flex-direction: column;
 
-    width: min(480px, calc(100% - 40px));
+    width: min(675px, calc(100% - 40px));
 
     margin-top: 34px;
 
@@ -939,11 +939,15 @@ img {
 }
 
 .capabilities-page-link {
-    text-decoration: underline;
     text-underline-offset: 0.15em;
 }
 
 .capabilities-page-link:hover {
+    color: var(--gold);
+}
+
+.products-and-services-link:hover,
+.products-and-services-link:focus-visible {
     color: var(--gold);
 }
 
@@ -2214,9 +2218,9 @@ a.prod-box:focus-visible {
     .product-preview {
 
         width:
-            calc(100% - 30px);
+            calc(100% - 20px);
 
-        max-width: 700px;
+        max-width: 675px;
 
         margin-top: 15px;
 
@@ -2950,7 +2954,7 @@ a.prod-box:focus-visible {
 
         width: auto;
 
-        height: 46px;
+        height: 30px;
 
         object-fit: contain;
 

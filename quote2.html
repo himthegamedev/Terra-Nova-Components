@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request a free quote from Terra Nova Components.">
+  <title>Request a Quote | Terra Nova Components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="quote2.css">
+  <script src="quote2.js" defer></script>
+</head>
+<body class="quote2-page">
+  <header class="Nav">
+    <a href="index.html#home" class="logo-button"><img src="Images/logo.svg" class="nav-logo" alt="Terra Nova Components"></a>
+    <div class="desktop-nav-actions">
+      <a href="products-services.html" class="desktop-nav-link">Products &amp; Services</a>
+      <a href="index.html#gallery-header" class="desktop-nav-link">Why Choose Us?</a>
+      <a href="index.html#careers" class="desktop-nav-link">Now Hiring!</a>
+      <a href="index.html#locations" class="desktop-nav-link">Locations</a>
+      <a href="contact.html" class="desktop-nav-link">Contact Us</a>
+      <a href="quote.html" class="desktop-quote-button">GET A QUOTE</a>
+    </div>
+    <button class="hamburger-button" id="hamburger-button" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" hidden inert>
+    <a href="index.html#home" class="mobile-menu-link">HOME</a>
+    <a href="products-services.html" class="mobile-menu-link">CAPABILITIES</a>
+    <a href="index.html#products" class="mobile-menu-link">PRODUCTS</a>
+    <a href="index.html#gallery-header" class="mobile-menu-link">WHY CHOOSE US</a>
+    <a href="index.html#locations" class="mobile-menu-link">LOCATIONS</a>
+    <a href="index.html#careers" class="mobile-menu-link">NOW HIRING!</a>
+    <a href="contact.html" class="mobile-menu-link">CONTACT US</a>
+  </nav>
+
+  <main class="quote2-main">
+    <div class="quote2-shell">
+      <header class="quote2-intro">
+        <p class="quote2-kicker">Residential &nbsp;•&nbsp; Commercial &nbsp;•&nbsp; Agricultural</p>
+        <h1>Request a Quote</h1>
+        <p>Please fill in as many fields as possible so that we can provide you with an accurate quote.</p>
+      </header>
+
+      <p id="quote2-status" class="quote2-status" role="status" aria-live="polite" hidden></p>
+
+      <form id="quote2-form" novalidate>
+        <section class="quote2-section">
+          <h2>Your Information</h2>
+          <div class="quote2-grid">
+            <label>Company name<input name="company-name" autocomplete="organization"></label>
+            <label>Name <span aria-hidden="true">*</span><input name="name" required autocomplete="name"></label>
+            <label>Phone <span aria-hidden="true">*</span><input name="phone" required type="tel" autocomplete="tel"></label>
+            <label>Email <span aria-hidden="true">*</span><input name="email" required type="email" autocomplete="email"></label>
+            <label>Best time to call <span aria-hidden="true">*</span><input name="best-time" required type="datetime-local"></label>
+          </div>
+        </section>
+
+        <section class="quote2-section">
+          <h2>Project Details</h2>
+          <div class="quote2-grid">
+            <label>Building type<select name="building-type"><option value="">Select one</option><option>Residential</option><option>Commercial</option><option>Agricultural / Farm</option><option>Other</option></select></label>
+            <label>Products needed<select name="products" id="products"><option value="">Select a product</option><option>Roof Trusses</option><option>Wall Panels</option><option>Floor Systems / EWP</option><option>Roof Trusses and Wall Panels</option><option>Complete framing package</option></select></label>
+            <label>Project city<input name="city" autocomplete="address-level2"></label>
+            <label>Approximate construction start<input name="construction-start" type="date"></label>
+          </div>
+          <label>Project notes<textarea name="project-notes" rows="4" placeholder="Tell us anything that will help us understand your project."></textarea></label>
+        </section>
+
+        <section class="quote2-section">
+          <h2>Roof Truss Information</h2>
+          <p class="quote2-help">If you are not sure of a measurement, leave it blank. We can confirm the specifications with you.</p>
+          <div class="quote2-grid quote2-measurements">
+            <label>Roof span / width (ft)<input name="roof-span" type="number" min="0" placeholder="e.g. 32"></label>
+            <label>Roof length (ft)<input name="roof-length" type="number" min="0"></label>
+            <div class="quote2-measure"><label>Roof pitch<select name="roof-pitch"><option>3/12</option><option>4/12</option><option>5/12</option><option>6/12</option><option>7/12</option><option>8/12</option><option>9/12</option><option>10/12</option><option>Custom / not sure</option></select></label><button class="quote2-diagram" type="button" data-image="Images/pitch.png" data-caption="Roof pitch diagram" aria-label="Enlarge roof pitch diagram"><img src="Images/pitch.png" alt="Roof pitch diagram"><span>View larger</span></button></div>
+            <div class="quote2-measure"><label>Overhang length<select name="overhang"><option>No overhang</option><option>12 in</option><option>16 in</option><option>24 in</option><option>Custom / not sure</option></select></label><button class="quote2-diagram" type="button" data-image="Images/overhang.png" data-caption="Overhang length diagram" aria-label="Enlarge overhang length diagram"><img src="Images/overhang.png" alt="Overhang length diagram"><span>View larger</span></button></div>
+            <div class="quote2-measure"><label>Heel height<input name="heel-height" placeholder="e.g. 12 in"></label><button class="quote2-diagram" type="button" data-image="Images/heel.png" data-caption="Heel height diagram" aria-label="Enlarge heel height diagram"><img src="Images/heel.png" alt="Heel height diagram"><span>View larger</span></button></div>
+          </div>
+          <label>Additional roof notes<textarea name="roof-notes" rows="3" placeholder="Gable ends, hip ends, beams, spacing, or anything else we should know."></textarea></label>
+        </section>
+
+        <section class="quote2-section">
+          <h2>Drawings &amp; Files</h2>
+          <p class="quote2-help">Attach plans, sketches, or drawings if you have them. PDF, JPG, PNG, DWG and DXF files are accepted.</p>
+          <label class="quote2-upload">Choose files<input id="quote2-files" type="file" name="files[]" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg,.dxf"></label>
+          <ul id="quote2-file-list" class="quote2-file-list"></ul>
+        </section>
+
+        <div class="quote2-submit-row">
+          <button class="quote2-submit" type="submit">Submit Quote Request</button>
+          <span>We’ll follow up with you shortly.</span>
+        </div>
+      </form>
+    </div>
+  </main>
+      <section id="contact-page" class="contact-page">
+        <div class="redbox">
+          <div class="contact-intro">
+            <a href="contact.html"><h2>Contact Us</h2></a>
+            <p>Our experts are ready to listen to your needs, provide tailored recommendations, and deliver high quality components.</p>
+            <h3>General Inquiries</h3>
+            <p class="body-text"><strong>Email:</strong> <a href="mailto:info@terranovatruss.com">info@terranovatruss.com</a></p>
+          </div>
+          <div class="contact">
+            <div class="contact-details location-addresses" id="facility-locations">
+              <p class="body-text">
+                <strong>Kingston</strong><br>
+                2602 Perth Road<br>
+                Glenburnie, ON<br>
+                K0H 1S0<br>
+                <a href="https://goo.gl/maps/9WG1nfvCQ7fbisFT8">View directions to Kingston</a><br>
+                <span class="location-phone">Kingston: <a href="tel:+16135465850">613-546-5850</a></span><br>
+                <span class="location-phone">Ottawa: <a href="tel:+16138134549">613-813-4549</a></span><br>
+                <span class="location-phone">Oshawa: <a href="tel:+12893162039">289-316-2039</a></span>
+              </p>
+              <p class="body-text">
+                <strong><a href="thorndale.html">Thorndale - London</a></strong><br>
+                16783 Thorndale Road<br>
+                Thorndale, ON<br>
+                N0M 2P0<br>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=16783+Thorndale+Road+Thorndale+ON+N0M+2P0">View directions to Thorndale</a><br>
+                <span class="location-phone">London: <a href="tel:+15194611180">519-461-1180</a></span>
+              </p>
+              <p class="body-text">
+                <strong>Brockville</strong><br>
+                3009 County Road 29<br>
+                Brockville, ON<br>
+                K6V 5T7<br>
+                <a href="https://goo.gl/maps/1K5VJktgvz524HxZ8">View directions to Brockville</a><br>
+                <span class="location-phone">Brockville: <a href="tel:+16133422388">613-342-2388</a></span>
+              </p>
+              <p class="body-text">
+                <strong>Smith Falls - Ottawa</strong><br>
+                123 Poonamalie Road<br>
+                Smiths Falls, ON<br>
+                K7A 5B8<br>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=123+Poonamalie+Road+Smiths+Falls+ON+K7A+0E8">View directions to Smith Falls</a><br>
+                <span class="location-phone">Smiths Falls: <a href="tel:+16132567070">613-256-7070</a></span><br>
+                <span class="location-phone">Ottawa: <a href="tel:+16138134549">613-813-4549</a></span>
+              </p>
+            </div>
+            <div class="contact-info-column">
+              <div class="contact-information">
+                <img src="Images/logo4.svg" class="contact-logo" alt="Terra Nova Components">
+                <p class="body-text">For over 40 years, we have been building high-quality, precision-engineered building components.</p>
+                <div class="footer-quote-card">
+                  <h3>Get a Quote</h3>
+                  <p class="body-text">Let's discuss your project and receive a personalized quote for your wall panels, roof trusses, and EWP floor system needs.</p>
+                  <a class="contact-cta" href="quote.html">GET A QUOTE</a>
+                </div>
+              </div>
+            </div>
+            <p class="supporting-text contact-copyright">© 2026 Terra Nova Components. All rights reserved.</p>
+          </div>
+        </div>
+      </section>
+  <dialog class="quote2-image-dialog" id="quote2-image-dialog" aria-labelledby="quote2-image-caption">
+    <button class="quote2-dialog-close" id="quote2-dialog-close" type="button" aria-label="Close enlarged image">×</button>
+    <img id="quote2-dialog-image" src="" alt="">
+    <p id="quote2-image-caption"></p>
+  </dialog>
+</body>
+</html>
