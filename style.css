@@ -652,9 +652,13 @@ img {
 .logo-img {
     display: block;
 
+    background-color: var(--button-overlay);
+
+    border-radius: 12px;
+
     width: auto;
 
-    height: 250px;
+    height: 300px;
 
     margin: 0 auto;
 }
@@ -1981,7 +1985,17 @@ a.prod-box:focus-visible {
 
     .mobile-menu.open {
 
-        max-height: 420px;
+        max-height:
+            calc(
+                100dvh
+                - var(--mobile-nav-height)
+                - var(--mobile-quote-height)
+                - env(safe-area-inset-bottom, 0px)
+            );
+
+        overflow-y: auto;
+
+        overscroll-behavior: contain;
 
         opacity: 1;
 
@@ -2958,6 +2972,68 @@ a.prod-box:focus-visible {
 
         object-fit: contain;
 
+    }
+
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+
+    .desktop-nav-actions {
+        display: none !important;
+    }
+
+    .hamburger-button {
+        display: flex !important;
+        flex-shrink: 0;
+    }
+
+    .mobile-menu {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        z-index: 99998;
+        display: flex;
+        align-items: stretch;
+        flex-direction: column;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        background: var(--nav-bg);
+        opacity: 0;
+        transition:
+            max-height 0.3s ease,
+            opacity 0.25s ease;
+    }
+
+    .mobile-menu.open {
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        visibility: visible;
+        opacity: 1;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .mobile-menu-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        min-height: 52px;
+        padding: 12px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        color: white;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-align: center;
+    }
+
+    .mobile-menu-link:active,
+    .mobile-menu-link:hover {
+        background: rgba(205, 20, 20, 0.9);
     }
 
 }

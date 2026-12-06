@@ -3,8 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Terra Nova Components Thorndale facility.">
+    <meta name="description" content="Visit our Thorndale, Ontario facility, formerly TRS Components. Contact our local team about wall panels, roof trusses, EWP floor systems, and project quotes.">
     <title>Thorndale Facility | Terra Nova Components</title>
+    <link rel="canonical" href="https://terranovacomponents.ca/thorndale.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:title" content="Thorndale Facility | Terra Nova Components">
+    <meta property="og:description" content="Visit our Thorndale, Ontario facility, formerly TRS Components. Contact our local team about wall panels, roof trusses, EWP floor systems, and project quotes.">
+    <meta property="og:url" content="https://terranovacomponents.ca/thorndale.html">
+    <meta property="og:image" content="https://terranovacomponents.ca/Images/overheadview.webp">
+    <meta property="og:image:alt" content="Terra Nova Components facility in Ontario">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Thorndale Facility | Terra Nova Components">
+    <meta name="twitter:description" content="Visit our Thorndale, Ontario facility, formerly TRS Components. Contact our local team about wall panels, roof trusses, EWP floor systems, and project quotes.">
+    <meta name="twitter:image" content="https://terranovacomponents.ca/Images/overheadview.webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +25,15 @@
         rel="stylesheet"
     >
     <link rel="stylesheet" href="style.css">
+    <link href="wall-panels.css" rel="stylesheet"/>
+    <link href="products-services.css" rel="stylesheet"/>
     <script src="scripts.js" defer></script>
 </head>
 <body>
     <header class="Nav">
         <a href="index.html#home" class="logo-button">
             <img
-                src="Images/logo.svg"
+                src="Images/terra-nova-logo--header.png"
                 class="nav-logo"
                 alt="Terra Nova Components"
             >
@@ -139,15 +153,86 @@
                     </a>
                     <a
                         class="thorndale-hero-link"
-                        href="index.html#manufacturing"
+                        href="#thorndale-faq"
                     >
                         Learn more <span aria-hidden="true">→</span>
                     </a>
                 </div>
             </div>
         </section>
-
-        <section class="thorndale-faq" aria-labelledby="thorndale-faq-title">
+        <div class="wall-panels-page products-services-page">
+        <section aria-labelledby="products-title" class="wp-main wp-section wp-options" id="products">
+        <div class="wp-wrap">
+          <div class="wp-section-heading">
+            <h2 id="products-title">
+              From individual building components
+              <br/>
+              to a coordinated build.
+            </h2>
+            <p>
+              Jobsite ready, high performance components. A single point of purchase for your project needs.
+            </p>
+          </div>
+          <div class="ps-products">
+            <article>
+              <a class="ps-product-image-link" href="truss-dark.html" aria-label="Explore roof trusses">
+                <img alt="Timber roof trusses with metal connector plates" height="1012" loading="lazy" src="Images/truss3.webp" width="1046"/>
+              </a>
+              <h3>
+                Roof trusses
+              </h3>
+              <p>
+                Made-to-spec roof trusses for everything from a garage to a multi-story structure.
+              </p>
+              <a class="wp-text-link" href="truss-dark.html">
+                Explore roof trusses
+                <svg aria-hidden="true" viewbox="0 0 24 24">
+                  <path d="M4 12h15m-6-6 6 6-6 6">
+                  </path>
+                </svg>
+              </a>
+            </article>
+            <article>
+              <a class="ps-product-image-link" href="wall-panels.html" aria-label="Explore wall panels">
+                <img alt="Wood wall panels forming the exterior of a building" height="1800" loading="lazy" src="Images/walls-install-optimized.webp" width="1350"/>
+              </a>
+              <h3>
+                Wall panels
+              </h3>
+              <p>
+                Wall panels arrive ready to install, increasing build efficiency.
+              </p>
+              <a class="wp-text-link" href="wall-panels.html">
+                Explore wall panels
+                <svg aria-hidden="true" viewbox="0 0 24 24">
+                  <path d="M4 12h15m-6-6 6 6-6 6">
+                  </path>
+                </svg>
+              </a>
+            </article>
+            <article id="floor-systems">
+              <a class="ps-product-image-link" href="ewp-floor-systems.html" aria-label="Explore EWP">
+                <img alt="Engineered wood floor truss system" height="800" loading="lazy" src="Images/ewp-open-web-floor.webp" width="1000"/>
+              </a>
+              <h3>
+                EWP floor systems
+              </h3>
+              <p>
+                Engineered wood products (EWP) floors bring strength and durability to your build.
+              </p>
+              <a class="wp-text-link" href="ewp-floor-systems.html">
+                Explore EWP floors
+                <svg aria-hidden="true" viewbox="0 0 24 24">
+                  <path d="M4 12h15m-6-6 6 6-6 6">
+                  </path>
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+        </div>
+        <section class="thorndale-faq" id="thorndale-faq"aria-labelledby="thorndale-faq-title">
             <div class="thorndale-faq-content">
                 <h2 id="thorndale-faq-title">FAQ</h2>
 
@@ -304,7 +389,7 @@
             <div class="contact-info-column">
                 <div class="contact-information">
                     <img
-                        src="Images/logo4.svg"
+                        src="Images/logo4.png"
                         class="contact-logo"
                         alt="Terra Nova Components"
                     >

@@ -30,7 +30,7 @@ body.quote2-page .desktop-nav-link:hover { color: var(--gold); }
 .quote2-image-dialog p { margin: 12px 0 0; color: #625e5b; font: 600 .85rem 'Plus Jakarta Sans', sans-serif; }
 .quote2-dialog-close { position: absolute; top: 7px; right: 10px; border: 0; background: transparent; color: #333; cursor: pointer; font-size: 2rem; line-height: 1; }
 .quote2-upload { display: block; border: 1px dashed #9d9690; padding: 20px; text-align: center; color: var(--quote2-red); cursor: pointer; font: 700 .9rem 'Plus Jakarta Sans', sans-serif; }
-.quote2-upload input { display: block; margin: 10px auto 0; color: #625e5b; font: 400 .85rem 'Plus Jakarta Sans', sans-serif; }
+.quote2-upload input { display: block; width: 100%; max-width: 100%; min-width: 0; margin: 10px auto 0; color: #625e5b; font: 400 .85rem 'Plus Jakarta Sans', sans-serif; }
 .quote2-file-list { margin: 14px 0 0; padding: 0; list-style: none; color: #625e5b; font-size: .85rem; }
 .quote2-file-list li { border-bottom: 1px solid #ece8e5; padding: 7px 0; }
 .quote2-submit-row { display: flex; align-items: center; gap: 18px; padding-top: 30px; }

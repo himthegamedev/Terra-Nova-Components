@@ -44,6 +44,25 @@
 .truss-dark-page .td-process .wp-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
 .truss-dark-page .td-process .wp-steps li::before { content: none; display: none; }
 .truss-dark-page .rt-gallery figcaption h3 { color: #fff; }
+.truss-dark-page .rt-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+}
+.truss-dark-page .rt-gallery img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+.truss-dark-page .rt-applications {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 36px;
+}
+.truss-dark-page .rt-applications article {
+  border-top: 1px solid var(--wp-rule);
+  padding-top: 20px;
+}
 
 /* Full-width chapter changes, with a tighter opening and room for detail. */
 .truss-dark-page .td-section {
@@ -206,6 +225,7 @@
 
 @media (max-width: 1050px) {
   .truss-dark-page { --td-section-space: 64px; --td-story-space: 56px; --td-feature-space: 80px; }
+  .truss-dark-page .rt-applications { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1200px) {
   .truss-dark-page .td-process .wp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -217,6 +237,8 @@
   .truss-dark-page { --td-section-space: 56px; --td-story-space: 48px; --td-feature-space: 64px; }
   .truss-dark-page .rt-manufacturing { grid-template-columns: 1fr; grid-template-areas: "intro" "benefits"; }
   .truss-dark-page .rt-options-layout { padding-top: 32px; margin-top: 36px; }
+  .truss-dark-page .rt-gallery { grid-template-columns: 1fr; }
+  .truss-dark-page .rt-applications { grid-template-columns: 1fr; }
 }
 
 @media print {
