@@ -43,159 +43,44 @@
 
 <body>
 
-<!-- Desktop navigation and the mobile menu toggle. -->
+<!-- =====================================================
+     TOP NAVIGATION
+     ===================================================== -->
 
 <header class="Nav">
-
-    <a
-        href="index.html#home"
-        class="logo-button"
-    >
-
-        <img
-            src="Images/terra-nova-logo--header.png"
-            class="nav-logo"
-            alt="Terra Nova Components"
-        >
-
+    <a href="index.html#home" class="logo-button">
+        <img src="Images/terra-nova-logo--header.png" class="nav-logo" alt="Terra Nova Components">
     </a>
-
-
-    <!-- Desktop-only links and quote action. -->
-
     <div class="desktop-nav-actions">
-
-         <a
-            href="products-services.html"
-            class="desktop-nav-link"
-        >
-            Products &amp; Services
-        </a>
-
-         <a
-            href="index.html#gallery-header"
-            class="desktop-nav-link"
-        >
-            Why Choose Us?
-        </a>
-
-        <a
-            href="index.html#careers"
-            class="desktop-nav-link"
-        >
-            Now Hiring!
-        </a>
-
-
-        <a
-            href="index.html#locations"
-            class="desktop-nav-link"
-        >
-            Locations
-        </a>
-
-        <a
-            href="contact.html"
-            class="desktop-nav-link"
-        >
-            Contact Us
-        </a>
-
-        <a
-            href="quote.html"
-            class="desktop-quote-button"
-        >
-            GET A QUOTE
-        </a>
-
+        <a href="roof-trusses.html" class="desktop-nav-link">Roof Trusses</a>
+        <a href="wall-panels.html" class="desktop-nav-link">Wall Panels</a>
+        <a href="ewp-floor-systems.html" class="desktop-nav-link">EWP Floors</a>
+        <a href="contact.html#main-content" class="desktop-nav-link">Our Team</a>
+        <a href="quote.html" class="desktop-quote-button">GET A QUOTE</a>
     </div>
-
-
-    <!-- Opens the mobile navigation menu. -->
-
-    <button
-        class="hamburger-button"
-        id="hamburger-button"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-    >
-
-        <span></span>
-        <span></span>
-        <span></span>
-
+    <button class="hamburger-button" id="hamburger-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
     </button>
-
 </header>
 
 
 
-<!-- Navigation links shown on small screens. -->
+<!-- =====================================================
+     MOBILE MENU
+     ===================================================== -->
 
-<nav
-    class="mobile-menu"
-    id="mobile-menu"
->
-
-    <a
-        href="index.html#home"
-        class="mobile-menu-link"
-    >
-        HOME
-    </a>
-
-
-    <a
-        href="products-services.html"
-        class="mobile-menu-link"
-    >
-        CAPABILITIES
-    </a>
-
-
-    <a
-        href="index.html#products"
-        class="mobile-menu-link"
-    >
-        PRODUCTS
-    </a>
-
-
-    <a
-        href="index.html#gallery-header"
-        class="mobile-menu-link"
-    >
-        WHY CHOOSE US
-    </a>
-
-
-    <a
-        href="index.html#locations"
-        class="mobile-menu-link"
-    >
-        LOCATIONS
-    </a>
-
-    <a
-        href="index.html#careers"
-        class="mobile-menu-link"
-    >
-        NOW HIRING!
-    </a>
-
-    <a
-        href="contact.html"
-        class="mobile-menu-link"
-    >
-        CONTACT US
-    </a>
-
+<nav class="mobile-menu" id="mobile-menu" aria-label="Main navigation">
+    <a href="roof-trusses.html" class="mobile-menu-link">ROOF TRUSSES</a>
+    <a href="wall-panels.html" class="mobile-menu-link">WALL PANELS</a>
+    <a href="ewp-floor-systems.html" class="mobile-menu-link">EWP FLOORS</a>
+    <a href="contact.html#main-content" class="mobile-menu-link">OUR TEAM</a>
 </nav>
 
 
 
-<!-- Hero video, brand mark, and rotating product preview. -->
+<!-- =====================================================
+     HERO
+     ===================================================== -->
 
 <section
     class="partial-background"
@@ -222,77 +107,19 @@
     <div class="hero-content">
 
 
-        <div class="hero-logo">
-
+        <div class="home-hero-copy">
             <img
-                src="Images/tn-logo-stacked-white.svg"
-                class="logo-img"
+                src="Images/tn-logo-stacked.png"
+                class="home-hero-logo"
                 alt="Terra Nova Components"
             >
-
-        </div>
-
-
-
-        <!-- Product titles and summary rotate independently of the hero video. -->
-        <div
-            class="product-preview"
-            aria-live="polite"
-        >
-
-            <div class="quick-product-headings">
-
-
-                <button
-                    type="button"
-                    class="quick-product-heading is-active"
-                    data-summary="Accelerate construction with our custom-built wall solutions."
-                >
-                    Wall Systems
-                </button>
-
-
-                <button
-                    type="button"
-                    class="quick-product-heading"
-                    data-summary="Engineered trusses for unmatched durability and strength."
-                >
-                    Truss Systems
-                </button>
-
-
-                <button
-                    type="button"
-                    class="quick-product-heading"
-                    data-summary="Robust EWP floor cassettes and trusses designed for performance and reliability."
-                >
-                    EWP Floor Systems
-                </button>
-
+            <div class="home-hero-text">
+                <h1>Let Terra Nova carry the load.</h1>
+                <p class="home-hero-support">Roof trusses, wall panels and EWP floor systems.</p>
+                <div class="home-hero-actions">
+                    <a class="home-primary-action" href="quote.html">Get a Quote</a>
+                </div>
             </div>
-
-
-            <p class="quick-product-summary supporting-text">
-                Accelerate construction with our custom-built wall solutions.
-            </p>
-
-        </div>
-
-
-
-
-
-        <div class="links">
-
-            <a
-                href="#manufacturing"
-                class="sum-button"
-            >
-                <span>
-                    LEARN MORE
-                </span>
-            </a>
-
         </div>
 
     </div>
@@ -301,18 +128,13 @@
 
 
 
-<!-- Visual spacer between the hero and manufacturing content. -->
+<!-- =====================================================
+     SPACE
+     ===================================================== -->
 
-<div
-    class="section-spacer hero-to-products"
-    aria-hidden="true"
-></div>
-
-<h1>
-    Wall Panels, Roof Trusses &amp; EWP Floor Systems for Ontario Construction
-</h1>
-
-<!-- Manufacturing capabilities and the products we build. -->
+<!-- =====================================================
+     HOMEPAGE ROUTER / PRODUCT PREVIEW
+     ================================================= -->
 
 <section
     class="manufacturing"
@@ -320,159 +142,122 @@
 >
 
 
-    <div class="capabilities-content">
-
-
-        <div class="manufacturing-text">
-
-            <h2 class="section-heading">
-                <a class="capabilities-page-link" href="products-services.html">Our Capabilities</a>
-            </h2>
-
-
-            <p class="body-text capabilities-description">
-                High-quality, engineered building components designed for
-                faster, more efficient construction.
+    <div class="home-offer-intro">
+        <div>
+            <h2>From DIY builds to complex projects.</h2>
+            <p>We supply structural building components across Ontario and into Quebec.</p>
+            <ul class="home-audience-list">
+                <li>DIY'ers building their dream home, cottage, or garage.</li>
+                <li>Contractors building single or multi family homes for clients.</li>
+                <li>Design-build teams planning entire subdivisions and multi-generation facilities.</li>
+            </ul>
+        </div>
+        <div class="home-offer-actions">
+            <p class="home-offer-proof canada">
+                <img src="Images/maple-leaf.png" alt="" aria-hidden="true" loading="lazy">
+                Proudly Made in Canada
             </p>
-
+            <a class="home-light-action" href="products-services.html">View Products &amp; Services</a>
         </div>
+    </div>
 
+    <h3 class="home-sectors-heading">Roof Trusses, Wall Panels, and EWP Floors for residential, agricultural, and commercial projects.</h3>
 
-
-        <!-- Capability icons summarize the manufacturing services. -->
-
-        <div class="capabilities-img">
-
-
-            <div>
-
-                <img
-                    src="Images/residential.png"
-                    alt="Residential"
-                    loading="lazy"
-                >
-
-                <p class="supporting-text">
-                    Residential
-                </p>
-
+    <div class="home-sectors" aria-labelledby="sectors-title">
+        <h2 id="sectors-title" class="sr-only">Construction sectors we serve</h2>
+        <details class="home-sector" open>
+            <summary class="home-sector-summary">
+                <img src="Images/residential.png" alt="" aria-hidden="true">
+                <span>Residential</span>
+            </summary>
+            <div class="home-sector-content">
+                <p>From new homes and custom builds to cottages, garages and larger residential developments, our prefabricated framing components are built to project specifications to improve consistency, reduce on-site framing time and keep construction moving efficiently.</p>
             </div>
-
-
-
-            <div>
-
-                <img
-                    src="Images/farm.png"
-                    alt="Agricultural"
-                    loading="lazy"
-                >
-
-                <p class="supporting-text">
-                    Agricultural
-                </p>
-
+        </details>
+        <details class="home-sector" open>
+            <summary class="home-sector-summary">
+                <img src="Images/farm.png" alt="" aria-hidden="true">
+                <span>Agricultural</span>
+            </summary>
+            <div class="home-sector-content">
+                <p>From barns and storage buildings to workshops, equipment buildings and other farm structures, our components are built to project specifications for strength, consistency and efficient installation.</p>
             </div>
-
-
-
-            <div>
-
-                <img
-                    src="Images/commercial.png"
-                    alt="Commercial"
-                    loading="lazy"
-                >
-
-                <p class="supporting-text">
-                    Commercial
-                </p>
-
+        </details>
+        <details class="home-sector" open>
+            <summary class="home-sector-summary">
+                <img src="Images/commercial.png" alt="" aria-hidden="true">
+                <span>Commercial</span>
+            </summary>
+            <div class="home-sector-content">
+                <p>From offices and retail spaces to multi-unit residential and mixed-use projects, our components are built to project specifications for structural performance, consistency and efficient installation.</p>
             </div>
+        </details>
+    </div>
 
+    <div class="home-section-heading">
+        <div>
+            <h2>Roof to floor, we got you covered.</h2>
         </div>
-            
-
-
-
-        <div
-            class="capabilities-info"
-        >
-            <div class="capabilities-info-column">
-
-                <h3 class="mobile-capability-label">
-                    Residential
-                </h3>
-
-                <p class="body-text">
-                    From new homes and custom builds to cottages, garages
-                    and larger residential developments, our prefabricated
-                    framing components are built to project specifications
-                    to improve consistency, reduce on-site framing time and
-                    keep construction moving efficiently.
-                </p>
-            </div>
-
-
-            <div class="capabilities-info-column">
-
-                <h3 class="mobile-capability-label">
-                    Agricultural
-                </h3>
-
-                <p class="body-text">
-                    From barns and storage buildings to workshops,
-                    equipment buildings and other farm structures, our
-                    components are built to project specifications for
-                    strength, consistency and efficient installation.
-                </p>
-            </div>
-
-
-            <div class="capabilities-info-column">
-
-                <h3 class="mobile-capability-label">
-                    Commercial
-                </h3>
-
-                <p class="body-text">
-                    From offices and retail spaces to multi-unit residential
-                    and mixed-use projects, our components are built to
-                    project specifications for structural performance,
-                    consistency and efficient installation.
-                </p>
-            </div>
-
-        </div>
-        <a class="small-section-heading products-and-services-link" href="products-services.html">Products</a>
-        <p class="body-text capabilities-description">
-            We offer individual components or complete framing packages that can combine our wall panels, engineered roof trusses, and EWP floor systems into one coordinated solution.
-            </p>
-
+        <p>Choose one system or coordinate a complete framing package.</p>
     </div>
 
 
 
-    <!-- Product cards describe each available system. -->
+    <!-- =================================================
+         PRODUCTS
+         ================================================= -->
 
     <div
         class="prod-info"
         id="products"
     >
+<!-- ROOF TRUSSES -->
 
-
-        <a class="prod-box" href="wall-panels.html" aria-label="Explore wall panels">
+        <article class="prod-box">
 
             <div class="product-header">
 
-                <h3 class="card-heading">
-                    Wall Systems
+                <h3 class="card-heading" id="roof-product-title">
+                    Roof Trusses
                 </h3>
 
             </div>
 
 
-            <div class="product-img">
+            <a class="product-img" href="roof-trusses.html">
+
+                <img
+                    src="Images/truss-systems.webp"
+                    alt="Roof Trusses"
+                    loading="lazy"
+                >
+
+            </a>
+
+
+            <div class="product-text">
+                <p class="body-text">Pre-engineered roof truss systems for residential, agricultural and commercial projects.</p>
+            </div>
+
+            <a class="product-explore" href="roof-trusses.html">Explore Roof Trusses</a>
+
+        </article>
+
+
+        <!-- WALL SYSTEMS -->
+
+        <article class="prod-box">
+
+            <div class="product-header">
+
+                <h3 class="card-heading">
+                    Wall Panels
+                </h3>
+
+            </div>
+
+
+            <a class="product-img" href="wall-panels.html">
 
                 <img
                     src="Images/wall-systems.webp"
@@ -480,229 +265,129 @@
                     loading="lazy"
                 >
 
-            </div>
+            </a>
 
 
             <div class="product-text">
-
-                <p class="body-text">
-                    Pre-engineered wall systems that reduce framing time,
-                    improve job-site efficiency, and deliver consistent
-                    structural performance.
-                </p>
-
-
-                <h4 class="card-subheading">
-                    Wall Panels
-                </h4>
-
-
-                <p class="body-text">
-                    Precision-manufactured panels for accurate fit,
-                    consistent quality, and efficient installation.
-                </p>
-
-
-                <div class="product-info-space" aria-hidden="true"></div>
-
+                <p class="body-text">Precision-manufactured wall panels for accurate fit and efficient installation.</p>
             </div>
 
-        </a>
+            <a class="product-explore" href="wall-panels.html">Explore Wall Panels</a>
+
+        </article>
 
 
 
-        <a class="prod-box" href="truss-dark.html" aria-label="Explore roof trusses">
+
+
+
+        <!-- FLOOR SYSTEMS -->
+
+        <article class="prod-box">
 
             <div class="product-header">
 
                 <h3 class="card-heading">
-                    Roof Trusses
+                    EWP Floor Systems
                 </h3>
 
             </div>
 
 
-            <div class="product-img">
-
-                <img
-                    src="Images/truss-systems-optimized.webp"
-                    alt="Roof Trusses"
-                    width="1046"
-                    height="1012"
-                    loading="lazy"
-                >
-
-            </div>
-
-
-            <div class="product-text">
-
-                <p class="body-text">
-                    Pre-engineered roof truss systems designed for
-                    strength, efficiency, and a precise fit.
-                </p>
-
-
-                <h4 class="card-subheading">
-                    Residential Trusses
-                </h4>
-
-
-                <p class="body-text">
-                    Custom trusses designed to your architectural dreams
-                    and requirements.
-                </p>
-
-
-                <h4 class="card-subheading">
-                    Agricultural Trusses
-                </h4>
-
-
-                <p class="body-text">
-                    Truss systems for new and existing barns and
-                    agricultural buildings.
-                </p>
-
-
-                <h4 class="card-subheading">
-                    Commercial Trusses
-                </h4>
-
-
-                <p class="body-text">
-                    Engineered truss systems for a wide range of
-                    commercial building applications.
-                </p>
-
-
-                <div class="product-info-space" aria-hidden="true"></div>
-
-            </div>
-
-        </a>
-
-
-
-        <a class="prod-box" href="ewp-floor-systems.html" aria-label="Explore EWP">
-
-            <div class="product-header">
-
-                <h3 class="card-heading">
-                    EWP floor Systems
-                </h3>
-
-            </div>
-
-
-            <div class="product-img">
+            <a class="product-img" href="ewp-floor-systems.html">
 
                 <img
                     src="Images/floor-systems.webp"
-                    alt="EWP floor package"
+                    alt="EWP floor systems"
                     loading="lazy"
                 >
 
-            </div>
+            </a>
 
 
             <div class="product-text">
-
-                <p class="body-text">
-                    Engineered wood products (EWP) designed for structural
-                    performance, flexibility, and faster installation.
-                </p>
-
-
-                <h4 class="card-subheading">
-                    EWP Cassettes
-                </h4>
-
-
-                <p class="body-text">
-                    Off-site manufactured floor assemblies that improve
-                    consistency and accelerate construction.
-                </p>
-
-
-                <h4 class="card-subheading">
-                    EWP Trusses
-                </h4>
-
-
-                <p class="body-text">
-                    Engineered floor trusses offering design flexibility,
-                    dependable performance, and cost-efficient
-                    construction.
-                </p>
-
-
-                <h4 class="card-subheading">
-                    EWP Joists
-                </h4>
-
-
-                <p class="body-text">
-                    Open Web, Triforce Joists or I-Joists — we have all
-                    your EWP floor system needs covered.
-                </p>
-
-
-                <div class="product-info-space" aria-hidden="true"></div>
-
+                <p class="body-text">Engineered floor systems, including floor trusses, joists, beams and cassettes.</p>
             </div>
 
-        </a>
+            <a class="product-explore" href="ewp-floor-systems.html">Explore EWP Floor Systems</a>
+
+        </article>
 
     </div>
 
 
+    <div class="installation-services">
+
+
+        <h2 class="capabilities-subheading">4 Ontario facilities.</h2>
+        <div class="facility-list" aria-label="Terra Nova facilities">
+            <span>Kingston</span>
+            <span>London–Thorndale</span>
+            <span>Ottawa–Smith Falls</span>
+            <span>Brockville</span>
+        </div>
+        <p class="body-text capabilities-description">
+            With 40 years of experience and plants in Kingston, Brockville, Smiths Falls and Thorndale, we have the manufacturing capacity for projects of most sizes. Talk to us about delivery and installation options for your site.
+            </p>
+        <a class="footer-quote-button installation-work-button" href="#facility-locations">View Locations</a>
+    </div>
 </section>
 
 
 
-<p class="canada">
-    <img
-        src="Images/maple-leaf.png"
-        alt="Made in Canada"
-        loading="lazy"
-    >
-    Proudly Made in Canada, serving Ontario.
-</p>
-
-<section class="installation-services">
-    <a href="products-services.html">
-        <h2>
-            Installation Services also available
-        </h2>
-    </a>
-    <p>
-        We work with select contractors throughout Ontario to provide installation services for our wall panels, roof trusses, and EWP floor systems. Contact us for more information.
-    </p>
-</section>
+<!-- Location details live in the shared contact footer and dedicated company pages. -->
 
 
 
-<!-- Facility photos and the link to the address list in the footer. -->
+<!-- =====================================================
+     WHY CHOOSE US
+     ===================================================== -->
+
+
+
+
+
+<!-- =====================================================
+     GALLERY
+     ===================================================== -->
+
+
+
+<!-- =====================================================
+     careers
+     ===================================================== -->
 
 <section
-    class="locations"
-    id="locations"
+    class="careers"
+    id="careers"
+    hidden
 >
 
     <div class="locations-content">
 
         <h2 class="section-heading">
-            Locations
+            Careers - Now Hiring!
         </h2>
+        <div class="body-text locations-intro list-items">
+        <p class="body-text locations-intro careers-copy" >
+            We are on the lookout for talented Wall Panel, Truss Designers, as well as dedicated Labourers to work with us. As the market continues to thrive, we are committed to investing in our team and fostering a positive and collaborative work environment.
 
-        <p class="body-text locations-intro">
-            We have the room and capacity across Ontario to handle any size order. From London to Ottawa we ensure your engineered components arri
-            ve safely, on schedule, and ready for immediate installation at your job site. 
         </p>
 
+        <p class="body-text locations-intro careers-copy">
+            If you are passionate about design and craftsmanship, and eager to grow with us, we want to hear from you!
+        </p>
+        </div>
+        <h3 class="body-text locations-intro " >
+            Let's build the future together!
+        </h3>
 
-        <div class="locations-grid">
+        <a class="apply-now" href="careers.html">View Current Openings</a>
+
+
+        <!-- <div class="locations-grid">
+
+
 
 
             <div class="location-card">
@@ -717,9 +402,11 @@
 
                 </div>
 
-                
+
 
             </div>
+
+
 
 
 
@@ -728,18 +415,18 @@
                 <div class="location-image">
 
                     <img
-                        src="Images/facility1-optimized.webp"
+                        src="Images/facility1.webp"
                         alt="Smiths Falls"
-                        width="1800"
-                        height="1013"
                         loading="lazy"
                     >
 
                 </div>
 
-                
+
 
             </div>
+
+
 
 
 
@@ -755,212 +442,184 @@
 
                 </div>
 
-               
+
 
             </div>
 
+
+        </div>-->
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =====================================================
+     CONTACT
+     ===================================================== -->
+
+<section
+    id="contact-page"
+    class="contact-page"
+>
+
+    <div class="redbox">
+
+
+        <!-- CONTACT INTRO -->
+
+        <div class="contact-intro">
+            <div class="contact-intro-inner">
+                <div class="contact-intro-copy">
+                    <h2>Talk to our sales team.</h2>
+
+                    <p>
+                        Bring us your plans, your questions, or your next big build. Our team can help you find the right roof trusses, wall panels, and EWP floor systems for the work ahead.
+                    </p>
+
+                    <div class="contact-sales-actions">
+                        <a class="footer-quote-button" href="contact.html">Contact Sales</a>
+                        <a class="contact-outline-button" href="quote.html">Get a Quote</a>
+                    </div>
+
+                    <div class="contact-support-links">
+                        <h3>For Current Order &amp; General Inquiries</h3>
+                        <p><strong>Order Status</strong> <a href="mailto:info@terranovatruss.com">info@terranovatruss.com</a></p>
+                        <p><strong>General Inquiries</strong> <a href="mailto:info@terranovatruss.com">info@terranovatruss.com</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-sales-collage" aria-label="Terra Nova sales team">
+                    <figure class="contact-sales-person">
+                        <button class="contact-sales-person-trigger" type="button" aria-expanded="false" aria-controls="contact-jack-email">
+                            <img src="Images/jack-desormeaux.webp" alt="Jack Desormeaux, Outside Sales" loading="lazy">
+                        </button>
+                        <span class="contact-sales-email" id="contact-jack-email"><a href="mailto:jack@terranovatruss.com">jack@terranovatruss.com</a></span>
+                        <figcaption><strong>Jack Desormeaux</strong><span>Ottawa &amp; Gatineau</span></figcaption>
+                    </figure>
+                    <figure class="contact-sales-person">
+                        <button class="contact-sales-person-trigger" type="button" aria-expanded="false" aria-controls="contact-mack-email">
+                            <img src="Images/mack-colleran.webp" alt="Mackenzie Colleran, Outside Sales" loading="lazy">
+                        </button>
+                        <span class="contact-sales-email" id="contact-mack-email"><a href="mailto:mack@terranovatruss.com">mack@terranovatruss.com</a></span>
+                        <figcaption><strong>Mackenzie Colleran</strong><span>Central Ontario</span></figcaption>
+                    </figure>
+                    <figure class="contact-sales-person">
+                        <button class="contact-sales-person-trigger" type="button" aria-expanded="false" aria-controls="contact-jeff-email">
+                            <img src="Images/jeff-young.webp" alt="Jeff Young, Outside Sales" loading="lazy">
+                        </button>
+                        <span class="contact-sales-email" id="contact-jeff-email"><a href="mailto:j.young@trscomponents.ca">j.young@trscomponents.ca</a></span>
+                        <figcaption><strong>Jeff Young</strong><span>Western Ontario</span></figcaption>
+                    </figure>
+                    <figure class="contact-sales-person contact-sales-person-nathan">
+                        <button class="contact-sales-person-trigger" type="button" aria-expanded="false" aria-controls="contact-nathan-email">
+                            <img src="Images/nathan-feldman.webp" alt="Nathan Feldman, Sales Support" loading="lazy">
+                        </button>
+                        <span class="contact-sales-email" id="contact-nathan-email"><a href="mailto:nathan@terranovatruss.com">nathan@terranovatruss.com</a></span>
+                        <figcaption><strong>Nathan Feldman</strong><span>Greater Toronto Area</span></figcaption>
+                    </figure>
+                </div>
+            </div>
 
         </div>
 
-        <a
-            class="locations-facility-link"
-            href="#facility-locations"
-        >
-            View Our Facility Locations
-        </a>
-
-    </div>
-
-</section>
 
 
+        <!-- CONTACT CONTENT -->
 
-<!-- Company introduction above the photo gallery. -->
+        <div class="contact homepage-footer-details">
 
-<section
-    class="gallery-header"
-    id="gallery-header"
->
-
-    <h2 class="section-heading">
-        Why Choose Us?
-    </h2>
-
-
-    <p class="body-text">
-        Family run for over 40 years.<br>
-        We focus on quality, precision, state-of-the-art engineering,
-        and unparalleled customer support.
-    </p>
-
-</section>
+            <div class="footer-careers-brand">
+                <img
+                    src="Images/tn-logo-stacked-white-2.svg"
+                    class="footer-logo"
+                    alt="Terra Nova Components"
+                    width="171"
+                    height="94"
+                    loading="lazy"
+                >
+            </div>
+            <p class="footer-careers-link"><a href="careers.html">Work with us — View Current Openings</a></p>
 
 
+            <!-- COMPANY INFORMATION -->
 
-<!-- Photo gallery controlled by the shared site script. -->
+            <div class="contact-details">
 
-<section
-    class="gallery"
-    id="gallery"
->
+                <div class="footer-locations" id="facility-locations" aria-label="Our locations">
+                    <section class="footer-location">
+                        <h3 class="card-heading">Kingston</h3>
+                        <p class="body-text">
+                            <!-- PO Box 178<br> — retained pending client confirmation. -->
+                            2602 Perth Road<br>
+                            Glenburnie, ON <br>
+                            K0H 1S0
+                        </p>
+                        <p class="body-text"><a href="https://goo.gl/maps/9WG1nfvCQ7fbisFT8">View directions to Kingston</a></p>
+                        <p class="body-text">
+                            Kingston: <a href="tel:+16135465850">613-546-5850</a><br>
+                            Ottawa: <a href="tel:+16138134549">613-813-4549</a><br>
+                            Oshawa: <a href="tel:+12893162039">289-316-2039</a>
+                        </p>
+                    </section>
 
-    <div class="gallery-track">
+                    <section class="footer-location">
+                        <h3 class="card-heading">Thorndale - London</h3>
+                        <p class="body-text">
+                            <!-- PO Box 69<br> — retained pending client confirmation. -->
+                            16783 Thorndale Road<br>
+                            Thorndale, ON<br>
+                            N0M 2P0
+                        </p>
+                        <p class="body-text"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=16783+Thorndale+Road+Thorndale+ON+N0M+2P0">View directions to Thorndale</a></p>
+                        <p class="body-text">Thorndale: <a href="tel:+15194611180">519-461-1180</a></p>
+                    </section>
 
-
-        <article class="slide">
-
-            <img
-                src="Images/great-people.webp"
-                alt="Built by great people"
-                loading="lazy"
-            >
-
-
-            <div class="slide-caption">
-
-                <h3 class="card-heading">
-                    Built by Great People
-                </h3>
-
+                    <section class="footer-location">
+                <h3 class="card-heading">Smith Falls - Ottawa</h3>
 
                 <p class="body-text">
-                    Our experienced team brings skill, care, and practical
-                    know-how to every project, with responsive support
-                    from planning through delivery.
+
+                    123 Poonamalie Road
+
+                    <br>
+
+                    Smiths Falls, ON
+
+                    <br>
+
+                    K7A 5B8
+
+                </p>
+
+                <p class="body-text"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=123+Poonamalie+Road+Smiths+Falls+ON+K7A+5B8">View directions to Smith Falls</a></p>
+                <p class="body-text">Smith Falls: <a href="tel:+16132567070">613-256-7070</a></p>
+                 Ottawa: <a href="tel:+16138134549">613-813-4549</a><br>
+                    </section>
+
+                    <section class="footer-location">
+                        <h3 class="card-heading">Brockville</h3>
+                        <p class="body-text">
+                            <!-- PO Box 73<br> — retained pending client confirmation. -->
+                            3009 County Road 29<br>
+                            Brockville, ON <br>
+                            K6V 5T7
+                        </p>
+                        <p class="body-text"><a href="https://goo.gl/maps/1K5VJktgvz524HxZ8">View directions to Brockville</a></p>
+                        <p class="body-text">Brockville: <a href="tel:+16133422388">613-342-2388</a></p>
+                    </section>
+                </div>
+
+                <p class="supporting-text">
+                    © 2026 Terra Nova Components.
+                    All rights reserved.
                 </p>
 
             </div>
 
-        </article>
-
-
-
-        <article class="slide">
-
-            <img
-                src="Images/facility.webp"
-                alt="Quality You Can Count On"
-                loading="lazy"
-            >
-
-
-            <div class="slide-caption">
-
-                <h3 class="card-heading">
-                    Quality You Can Count On
-                </h3>
-
-
-                <p class="body-text">
-                    Built with premium Canadian lumber and carefully
-                    inspected materials, every component is manufactured
-                    for strength, durability, and consistent quality.
-                </p>
-
-            </div>
-
-        </article>
-
-
-
-        <article class="slide">
-
-            <img
-                src="Images/superior-components.webp"
-                alt="Advanced Technology"
-                loading="lazy"
-            >
-
-
-            <div class="slide-caption">
-
-                <h3 class="card-heading">
-                    Advanced Technology
-                </h3>
-
-
-                <p class="body-text">
-                    Industry-leading design software and modern
-                    manufacturing equipment help us deliver accurate,
-                    consistent components built to your specifications.
-                </p>
-
-            </div>
-
-        </article>
-
-
-
-        <article class="slide">
-
-            <img
-                src="Images/components.webp"
-                alt="Superior Components"
-                loading="lazy"
-            >
-
-
-            <div class="slide-caption">
-
-                <h3 class="card-heading">
-                    Superior Components
-                </h3>
-
-
-                <p class="body-text">
-                    Our wall panels, roof trusses, and EWP floor systems are
-                    engineered for faster installation, dependable
-                    performance, and a more efficient build.
-                </p>
-
-            </div>
-
-        </article>
-
-    </div>
-
-</section>
-
-<!-- Current career opportunities and application contact. -->
-
-<section
-    class="careers"
-    id="careers"
->
-
-    <div class="locations-content">
-
-        <h2 class="section-heading">
-            Careers - Now Hiring!
-        </h2>
-
-        <p class="body-text locations-intro">
-            Currently hiring for Smith Falls, Ontario.
-        </p>
-        <h3>Join our dynamic team.</h3>
-        <div class="body-text locations-intro list-items">
-            <p class="body-text locations-intro careers-copy">
-                We are on the lookout for talented Wall Panel and Truss Designers, as well as dedicated Labourers to work with us. As the market continues to thrive, we are committed to investing in our team and fostering a positive and collaborative work environment.
-            </p>
-
-            <ul>
-                <li>State-of-the-art manufacturing facility</li>
-                <li>Be part of a growing industry</li>
-                <li>Work in a supportive and innovative setting</li>
-                <li>Contribute to exciting projects</li>
-            </ul>
-
-            <p class="body-text locations-intro careers-copy">
-                If you are passionate about design and craftsmanship, and eager to grow with us, we want to hear from you!
-            </p>
         </div>
-        <h3 class="body-text locations-intro">
-            Become part of our success story.
-        </h3>
-        <a class="apply-now" href="https://ca.indeed.com/cmp/Trs-Components-Ltd?campaignid=mobvjcmp&from=mobviewjob&tk=1k8p9jckqia68800&fromjk=823a3fbad32623fd">
-            Apply Now
-        </a>
-
 
     </div>
 
@@ -968,12 +627,109 @@
 
 
 
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
 
-<!-- Shared navigation, gallery, and scroll-reveal interactions. -->
 <script
     src="scripts.js"
     defer
 ></script>
+<!-- =====================================================
+     MOBILE STICKY GET A QUOTE
+     ===================================================== -->
+
+<div
+    id="mobile-quote-bar"
+    aria-label="Get a quote"
+>
+
+    <a
+        href="quote.html"
+        id="mobile-quote-button"
+    >
+        GET A QUOTE
+    </a>
+
+</div>
+<div
+    class="form-success-modal"
+    id="form-success-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="form-success-title"
+    hidden
+>
+    <div class="form-success-card">
+
+        <button
+            class="form-success-close"
+            id="form-success-close"
+            type="button"
+            aria-label="Close"
+        >
+            ×
+        </button>
+        <div class="success-logo">
+        <img
+            src="Images/terra-nova-logo--header.png"
+            class="form-success-logo"
+            alt="Terra Nova Components"
+
+        >
+        </div>
+
+        <h2 id="form-success-title">
+            Thank You
+        </h2>
+
+        <p>
+            Thank you for reaching out.
+            We look forward to speaking with you.
+        </p>
+
+        <button
+            class="form-success-button"
+            id="form-success-button"
+            type="button"
+        >
+            Close
+        </button>
+
+    </div>
+</div>
+<script>
+(() => {
+  let navigating = false;
+  let navigationTimer;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.desktop-quote-button, #mobile-quote-button').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || reducedMotion.matches) return;
+      event.preventDefault();
+      if (navigating) return;
+      navigating = true;
+      const destination = link.href;
+      const navigate = () => {
+        clearTimeout(navigationTimer);
+        document.body.removeEventListener('animationend', onEnd);
+        window.location.assign(destination);
+      };
+      const onEnd = event => {
+        if (event.target === document.body && event.animationName === 'quote-page-depart') navigate();
+      };
+      document.body.addEventListener('animationend', onEnd);
+      document.body.classList.add('quote-page-leaving');
+      navigationTimer = setTimeout(navigate, 350);
+    });
+  });
+  window.addEventListener('pageshow', () => {
+    clearTimeout(navigationTimer);
+    navigating = false;
+    document.body.classList.remove('quote-page-leaving');
+  });
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1016,169 +772,6 @@
   ]
 }
 </script>
-
-
-
-<!-- Company contact details and facility addresses. -->
-<section
-    id="contact-page"
-    class="contact-page"
->
-
-    <div class="redbox">
-
-        <div class="contact-intro">
-            <a href="contact.html">
-            <h2>
-                Contact Us
-            </h2>
-            </a>
-
-            <p>
-                Our experts are ready to listen to your needs, provide
-                tailored recommendations, and deliver high quality
-                components.
-            </p>
-            <h3>
-                General Inquiries
-            </h3>
-            <p class="body-text">
-                <strong>Email:</strong>
-                <a href="mailto:info@terranovatruss.com">
-                        info@terranovatruss.com
-                </a>
-            </p>
-        </div>
-
-        <div class="contact">
-            <div
-                class="contact-details location-addresses"
-                id="facility-locations"
-            >
-                <p class="body-text">
-                    <strong>
-                        Kingston
-                    </strong>
-                    <br>
-                    2602 Perth Road
-                    <br>
-                    Glenburnie, ON
-                    <br>
-                    K0H 1S0
-                    <br>
-                    <a href="https://goo.gl/maps/9WG1nfvCQ7fbisFT8">View directions to Kingston</a>
-                    <br>
-                    <span class="location-phone">Kingston: <a href="tel:+16135465850">613-546-5850</a></span>
-                    <br>
-                    <span class="location-phone">Ottawa: <a href="tel:+16138134549">613-813-4549</a></span>
-                    <br>
-                    <span class="location-phone">Oshawa: <a href="tel:+12893162039">289-316-2039</a></span>
-                </p>
-
-                <p class="body-text">
-                    <strong>
-                        <a href="thorndale.html">Thorndale - London</a>
-                    </strong>
-                    <br>
-                    16783 Thorndale Road
-                    <br>
-                    Thorndale, ON
-                    <br>
-                    N0M 2P0
-                    <br>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=16783+Thorndale+Road+Thorndale+ON+N0M+2P0">View directions to Thorndale</a>
-                    <br>
-                    <span class="location-phone">London: <a href="tel:+15194611180">519-461-1180</a></span>
-                </p>
-
-                <p class="body-text">
-                    <strong>
-                        Brockville
-                    </strong>
-                    <br>
-                    3009 County Road 29
-                    <br>
-                    Brockville, ON
-                    <br>
-                    K6V 5T7
-                    <br>
-                    <a href="https://goo.gl/maps/1K5VJktgvz524HxZ8">View directions to Brockville</a>
-                    <br>
-                    <span class="location-phone">Brockville: <a href="tel:+16133422388">613-342-2388</a></span>
-                </p>
-
-                <p class="body-text">
-                    <strong>
-                        Smith Falls - Ottawa
-                    </strong>
-                    <br>
-                    123 Poonamalie Road
-                    <br>
-                    Smiths Falls, ON
-                    <br>
-                    K7A 5B8
-                    <br>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=123+Poonamalie+Road+Smiths+Falls+ON+K7A+0E8">View directions to Smith Falls</a>
-                    <br>
-                    <span class="location-phone">Smiths Falls: <a href="tel:+16132567070">613-256-7070</a></span>
-                    <br>
-                    <span class="location-phone">Ottawa: <a href="tel:+16138134549">613-813-4549</a></span>
-                </p>
-            </div>
-
-            <div class="contact-info-column">
-                <div class="contact-information">
-                    <img
-                        src="Images/logo4.png"
-                        class="contact-logo"
-                        alt="Terra Nova Components"
-                    >
-                    <p class="body-text">
-                            For over 40 years, we have been building high-quality,
-                            precision-engineered building components.
-                        </p>
-
-                    <div class="footer-quote-card">
-                        <h3>Get a Quote</h3>
-                        
-                        <p class="body-text">
-                            Let's discuss your project and
-                            receive a personalized quote for your wall panels,
-                            roof trusses, and EWP floor system needs.
-                        </p>
-                        <a
-                            class="contact-cta"
-                            href="quote.html"
-                        >
-                            GET A QUOTE
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-            <p class="supporting-text contact-copyright">
-                © 2026 Terra Nova Components.
-                All rights reserved.
-            </p>
-
-        </div>
-    </div>
-</section>
-
-<div
-    id="mobile-quote-bar"
-    aria-label="Get a quote"
->
-    <a
-        href="quote.html"
-        id="mobile-quote-button"
-        class="mobile-sticky-link"
-    >
-        GET A QUOTE
-    </a>
-</div>
-
 </body>
 
 </html>

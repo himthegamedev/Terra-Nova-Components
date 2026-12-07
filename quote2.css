@@ -5,7 +5,7 @@ body.quote2-page .desktop-quote-button,
 body.quote2-page .contact-page { color: #fff; }
 body.quote2-page .desktop-nav-link:hover { color: var(--gold); }
 .quote2-main { padding: 148px 20px 72px; }
-.quote2-shell { max-width: 900px; margin: 0 auto; background: #fff; padding: clamp(24px, 5vw, 58px); box-shadow: 0 18px 60px rgba(0,0,0,.18); }
+.quote2-shell { max-width: 900px; margin: 0 auto; background: #fff; padding: clamp(24px, 5vw, 58px); box-shadow: 0 18px 60px rgba(0,0,0,.18); border-radius: 30px; }
 .quote2-intro { border-bottom: 1px solid #d5d0cc; padding-bottom: 28px; margin-bottom: 8px; }
 .quote2-kicker { color: var(--quote2-red); font: 700 .74rem/1.4 'Plus Jakarta Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px; }
 .quote2-intro h1 { font: 800 clamp(2.2rem, 6vw, 4.25rem)/.98 Montserrat, sans-serif; letter-spacing: -.05em; margin: 0 0 18px; }

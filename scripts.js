@@ -1,6 +1,8 @@
 (function () {
 
-    /* Adds and removes the hover state from interactive elements. */
+    /* =========================================================
+       HOVER HIGHLIGHT
+       ========================================================= */
 
     function highlight(selector, highlightClass) {
 
@@ -21,7 +23,9 @@
     }
 
 
-    /* Adds the sticky navigation class after the page is scrolled. */
+    /* =========================================================
+       STICKY NAVIGATION
+       ========================================================= */
 
     function stickyNav(
         selector,
@@ -53,7 +57,9 @@
     }
 
 
-    /* Controls the small-screen menu and fixed quote bar. */
+    /* =========================================================
+       MOBILE NAVIGATION
+       ========================================================= */
 
     function mobileNavigation() {
 
@@ -78,7 +84,7 @@
            HAMBURGER MENU
            ----------------------------------------------- */
 
-        if (hamburger && mobileMenu && !mobileMenu.hidden) {
+        if (hamburger && mobileMenu) {
 
             hamburger.addEventListener(
                 'click',
@@ -114,6 +120,10 @@
             );
 
 
+            /* -------------------------------------------
+               CLOSE MENU WHEN LINK IS CLICKED
+               ------------------------------------------- */
+
             menuLinks.forEach((link) => {
 
                 link.addEventListener(
@@ -143,6 +153,10 @@
 
             });
 
+
+            /* -------------------------------------------
+               CLOSE MENU WHEN CLICKING OUTSIDE
+               ------------------------------------------- */
 
             document.addEventListener(
                 'click',
@@ -192,6 +206,10 @@
         }
 
 
+        /* -----------------------------------------------
+           MOBILE BOTTOM QUOTE BAR
+           ----------------------------------------------- */
+
         if (mobileQuoteBar) {
 
             function updateMobileQuoteBar() {
@@ -224,7 +242,9 @@
     }
 
 
-    /* Moves the gallery track and resets its automatic slide timer. */
+    /* =========================================================
+       SIDE-SCROLL GALLERY
+       ========================================================= */
 
     function sideScrollGallery(
         selector,
@@ -343,9 +363,24 @@
     }
 
 
-    /* Fades the large hero logo out on scroll. */
+    /* =========================================================
+       LOGO CROSSFADE
+       ========================================================= */
 
-    function updateHeroLogoFade() {
+    function updateLogoFade() {
+
+        /*
+         * The large hero logo fades OUT.
+         * The navigation logo remains visible at all times.
+         *
+         * 0px:
+         * Large logo = 100%
+         * Nav logo   = 100%
+         *
+         * 400px:
+         * Large logo = 0%
+         * Nav logo   = 100%
+         */
 
         const fadeDistance = 400;
 
@@ -358,18 +393,59 @@
         const largeLogo =
             document.querySelector('.logo-img');
 
-        if (!largeLogo) {
-            return;
+        const navLogo =
+            document.querySelector('.nav-logo');
+
+
+        if (largeLogo) {
+
+            largeLogo.style.opacity =
+                1 - progress;
+
         }
 
 
-        largeLogo.style.opacity =
-            1 - progress;
+        if (navLogo) {
+
+            navLogo.style.opacity = 1;
+
+        }
 
     }
 
 
-    /* Rotates the featured product title and its matching summary. */
+    /* =========================================================
+       RESPONSIVE SECTOR ACCORDIONS
+       ========================================================= */
+
+    function responsiveSectorAccordions() {
+
+        const sectors =
+            document.querySelectorAll('.home-sector');
+
+        if (!sectors.length) return;
+
+        const syncState = () => {
+            const isMobile =
+                window.matchMedia('(max-width: 767px)').matches;
+
+            sectors.forEach((sector) => {
+                if (isMobile) {
+                    sector.removeAttribute('open');
+                } else {
+                    sector.setAttribute('open', '');
+                }
+            });
+        };
+
+        syncState();
+        window.addEventListener('resize', syncState, { passive: true });
+    }
+
+
+    /* =========================================================
+       PRODUCT PREVIEW
+       ========================================================= */
 
     function cycleProductPreview(
         selector,
@@ -462,7 +538,9 @@
     }
 
 
-    /* Initialize shared interactions used by the home page. */
+    /* =========================================================
+       INITIALIZE EVERYTHING
+       ========================================================= */
 
     stickyNav(
         '.Nav',
@@ -480,15 +558,25 @@
 
     mobileNavigation();
 
-    updateHeroLogoFade();
+    updateLogoFade();
 
+    responsiveSectorAccordions();
+
+
+    /* =========================================================
+       SCROLL EVENTS
+       ========================================================= */
 
     window.addEventListener(
         'scroll',
-        updateHeroLogoFade,
+        updateLogoFade,
         { passive: true }
     );
 
+
+    /* =========================================================
+       HIGHLIGHTS
+       ========================================================= */
 
     highlight(
         '#productbtn',
@@ -498,7 +586,9 @@
 })();
 
 
-/* Reveals cards when they enter the viewport. */
+/* =========================================================
+   SCROLL-IN BOX ANIMATION
+   ========================================================= */
 
 function scrollReveal(selector) {
 
@@ -536,6 +626,19 @@ function scrollReveal(selector) {
     });
 }
 
+function initContactSalesEmailToggles() {
+    document.querySelectorAll('.contact-sales-person').forEach((person) => {
+        const trigger = person.querySelector('.contact-sales-person-trigger');
+        const email = person.querySelector('.contact-sales-email');
+        if (!trigger || !email) return;
+
+        trigger.addEventListener('click', () => {
+            const isVisible = person.classList.toggle('is-email-visible');
+            trigger.setAttribute('aria-expanded', String(isVisible));
+        });
+    });
+}
+
 
 scrollReveal('.prod-box');
 
@@ -544,3 +647,206 @@ scrollReveal('.capabilities-content');
 scrollReveal('.slide');
 
 scrollReveal('.location-card');
+/* =========================================================
+   CONTACT FORM
+   ========================================================= */
+
+function contactForm() {
+
+    const form =
+        document.querySelector('.email-form');
+
+    const modal =
+        document.querySelector('#form-success-modal');
+
+    const modalClose =
+        document.querySelector('#form-success-close');
+
+    const modalButton =
+        document.querySelector('#form-success-button');
+
+    if (!form || !modal) return;
+
+
+    const submitButton =
+        form.querySelector('button[type="submit"]');
+
+
+    function openModal() {
+
+        modal.hidden = false;
+
+        document.body.style.overflow = 'hidden';
+
+        modalButton?.focus();
+
+    }
+
+
+    function closeModal() {
+
+        modal.hidden = true;
+
+        document.body.style.overflow = '';
+
+    }
+
+
+    form.addEventListener(
+        'submit',
+        async function (event) {
+
+            event.preventDefault();
+
+
+            const originalButtonText =
+                submitButton.textContent;
+
+
+            submitButton.disabled = true;
+
+            submitButton.textContent =
+                'Sending...';
+
+
+            try {
+
+               const response = await fetch(
+                    form.action,
+                    {
+                        method: 'POST',
+                        body: new FormData(form)
+                    }
+                );
+
+
+                // TEMPORARY DEBUGGING
+                // Read the raw PHP response first so we can see
+                // any PHP fatal error instead of getting a JSON error.
+
+                const responseText = await response.text();
+
+                console.log(
+                    'contact.php response:',
+                    responseText
+                );
+
+
+                if (!responseText) {
+
+                    throw new Error(
+                        `Server returned HTTP ${response.status} with an empty response.`
+                    );
+
+                }
+
+
+                let result;
+
+
+                try {
+
+                    result = JSON.parse(responseText);
+
+                } catch (error) {
+
+                    throw new Error(
+                        `PHP response: ${responseText}`
+                    );
+
+                }
+
+
+                if (!response.ok || !result.success) {
+
+                    throw new Error(
+                        result.message ||
+                        'Unable to send your request.'
+                    );
+
+                }
+
+
+
+
+                // Clear all successfully submitted fields
+                form.reset();
+
+
+                // Show success overlay
+                openModal();
+
+
+            } catch (error) {
+
+                console.error(
+                    'Contact form error:',
+                    error
+                );
+
+
+                alert(
+                    error instanceof Error && error.message
+                        ? error.message
+                        : 'Sorry, we could not send your request. Please try again.'
+                );
+
+            } finally {
+
+                submitButton.disabled = false;
+
+                submitButton.textContent =
+                    originalButtonText;
+
+            }
+
+        }
+    );
+
+
+    modalClose?.addEventListener(
+        'click',
+        closeModal
+    );
+
+
+    modalButton?.addEventListener(
+        'click',
+        closeModal
+    );
+
+
+    modal.addEventListener(
+        'click',
+        function (event) {
+
+            if (event.target === modal) {
+                closeModal();
+            }
+
+        }
+    );
+
+
+    document.addEventListener(
+        'keydown',
+        function (event) {
+
+            if (
+                event.key === 'Escape' &&
+                !modal.hidden
+            ) {
+
+                closeModal();
+
+            }
+
+        }
+    );
+
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    contactForm();
+    initContactSalesEmailToggles();
+});

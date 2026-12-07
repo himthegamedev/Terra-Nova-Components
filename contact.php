@@ -1,8 +1,8 @@
-
-
-
 <?php
-
+// DEVELOPMENT ONLY.
+// Remove these two lines once everything is working.
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -18,13 +18,19 @@ header('Content-Type: application/json');
 // IMPORTANT:
 // Use the PHPMailer paths that already work on IONOS.
 
-require __DIR__ . '/phpmailer/src/Exception.php';
-require __DIR__ . '/phpmailer/src/PHPMailer.php';
-require __DIR__ . '/phpmailer/src/SMTP.php';
+//require __DIR__ . '/phpmailer/src/Exception.php';
+//require __DIR__ . '/phpmailer/src/PHPMailer.php';
+//require __DIR__ . '/phpmailer/src/SMTP.php';
 
-//require __DIR__ . '/phpmailer/PHPMailer-7.1.1/src/Exception.php';
-//require __DIR__ . '/phpmailer/PHPMailer-7.1.1/src/PHPMailer.php';
-//require __DIR__ . '/phpmailer/PHPMailer-7.1.1/src/SMTP.php';
+$phpMailerSrc = __DIR__ . '/phpmailer/PHPMailer-7.1.1/src';
+
+if (!is_file($phpMailerSrc . '/Exception.php')) {
+    $phpMailerSrc = __DIR__ . '/phpmailer/src';
+}
+
+require $phpMailerSrc . '/Exception.php';
+require $phpMailerSrc . '/PHPMailer.php';
+require $phpMailerSrc . '/SMTP.php';
 
 
 // ==================================================
@@ -38,7 +44,7 @@ $config = require __DIR__ . '/mail-config.php';
 
 // If production has mail-config.php one level ABOVE the web root,
 // use this instead:
-//$config = require dirname(__DIR__) . '/mail-config.php';
+// $config = require dirname(__DIR__) . '/mail-config.php';
 
 
 // ==================================================
@@ -116,7 +122,11 @@ function formatFieldValue($value)
         return implode(', ', $cleanValues);
     }
 
-    return trim((string) $value);
+    $value = trim((string) $value);
+
+    return strcasecmp($value, 'on') === 0
+        ? 'Yes'
+        : $value;
 }
 
 
@@ -140,17 +150,40 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // These keys should match the name="" attributes
 // on your quote form.
 // PHP converts spaces in submitted field names to underscores,
-// so "Full name" and "Call time" arrive as Full_name and Call_time.
+// so "First name" and "Last name" arrive as First_name and Last_name.
 //
 // The fallbacks make this tolerant of some naming differences.
 
-$name =
+$firstName =
+    cleanText(
+        $_POST['First_name']
+        ?? $_POST['first-name']
+        ?? ''
+    );
+
+$lastName =
+    cleanText(
+        $_POST['Last_name']
+        ?? $_POST['last-name']
+        ?? ''
+    );
+
+$legacyName =
     cleanText(
         $_POST['Full_name']
         ?? $_POST['name']
         ?? $_POST['contact-name']
         ?? ''
     );
+
+$name =
+    trim(
+        $firstName . ' ' . $lastName
+    );
+
+if ($name === '') {
+    $name = $legacyName;
+}
 
 $email =
     cleanText(
@@ -182,6 +215,34 @@ $bestTime =
         $_POST['Call_time']
         ?? $_POST['best-time']
         ?? $_POST['best-time-to-call']
+        ?? ''
+    );
+
+$contactStreet =
+    cleanText(
+        $_POST['Contact_street']
+        ?? $_POST['contact-street']
+        ?? ''
+    );
+
+$contactCity =
+    cleanText(
+        $_POST['Contact_city']
+        ?? $_POST['contact-city']
+        ?? ''
+    );
+
+$contactProvince =
+    cleanText(
+        $_POST['Contact_province']
+        ?? $_POST['contact-province']
+        ?? ''
+    );
+
+$contactPostalCode =
+    cleanText(
+        $_POST['Contact_postal_code']
+        ?? $_POST['contact-postal-code']
         ?? ''
     );
 
@@ -615,14 +676,22 @@ if (
 
 $excludedFields = [
 
+    'First_name',
+    'Last_name',
     'Full_name',
     'Email',
     'Phone',
     'Company',
     'Call_time',
+    'Contact_street',
+    'Contact_city',
+    'Contact_province',
+    'Contact_postal_code',
 
     'name',
     'contact-name',
+    'first-name',
+    'last-name',
 
     'email',
     'contact-email',
@@ -635,7 +704,11 @@ $excludedFields = [
     'company-name',
 
     'best-time',
-    'best-time-to-call'
+    'best-time-to-call',
+    'contact-street',
+    'contact-city',
+    'contact-province',
+    'contact-postal-code'
 ];
 
 
@@ -675,15 +748,42 @@ foreach (
     }
 
 
+    $projectFieldLabel =
+        $key === 'Project notes'
+        ? 'Additional Notes, Comments or Directions'
+        : humanizeFieldName($key);
+
     $projectFields[] = [
 
         'label' =>
-            humanizeFieldName(
-                $key
-            ),
+            $projectFieldLabel,
 
         'value' =>
             $formattedValue
+    ];
+}
+
+// Include explicit yes/no values for selections that are useful in the quote.
+$selectedProducts = formatFieldValue($_POST['product'] ?? '');
+
+if (stripos($selectedProducts, 'Wall Panels') !== false) {
+    foreach ([
+        'Exterior_Walls' => 'Exterior Walls',
+        'Interior_Walls' => 'Interior Walls'
+    ] as $wallKey => $wallLabel) {
+        if (!array_key_exists($wallKey, $_POST)) {
+            $projectFields[] = [
+                'label' => $wallLabel,
+                'value' => 'No'
+            ];
+        }
+    }
+}
+
+if (!array_key_exists('Inquire_about_Installation', $_POST)) {
+    $projectFields[] = [
+        'label' => 'Inquire about Installation',
+        'value' => 'No'
     ];
 }
 
@@ -900,6 +1000,20 @@ try {
             'UTF-8'
         );
 
+    $safeFirstName =
+        htmlspecialchars(
+            $firstName,
+            ENT_QUOTES,
+            'UTF-8'
+        );
+
+    $safeLastName =
+        htmlspecialchars(
+            $lastName,
+            ENT_QUOTES,
+            'UTF-8'
+        );
+
     $safeCompany =
         htmlspecialchars(
             $company,
@@ -924,6 +1038,34 @@ try {
     $safeBestTime =
         htmlspecialchars(
             $bestTimeFormatted,
+            ENT_QUOTES,
+            'UTF-8'
+        );
+
+    $safeContactStreet =
+        htmlspecialchars(
+            $contactStreet,
+            ENT_QUOTES,
+            'UTF-8'
+        );
+
+    $safeContactCity =
+        htmlspecialchars(
+            $contactCity,
+            ENT_QUOTES,
+            'UTF-8'
+        );
+
+    $safeContactProvince =
+        htmlspecialchars(
+            $contactProvince,
+            ENT_QUOTES,
+            'UTF-8'
+        );
+
+    $safeContactPostalCode =
+        htmlspecialchars(
+            $contactPostalCode,
             ENT_QUOTES,
             'UTF-8'
         );
@@ -986,11 +1128,22 @@ try {
 
                 <tr>
                     <td style='padding:7px 12px;font-weight:bold;'>
-                        Name
+                        First Name
                     </td>
 
                     <td style='padding:7px 12px;'>
-                        {$safeName}
+                        {$safeFirstName}
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td style='padding:7px 12px;font-weight:bold;'>
+                        Last Name
+                    </td>
+
+                    <td style='padding:7px 12px;'>
+                        {$safeLastName}
                     </td>
                 </tr>
 
@@ -1037,6 +1190,50 @@ try {
 
                     <td style='padding:7px 12px;'>
                         {$safeBestTime}
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td style='padding:7px 12px;font-weight:bold;'>
+                        Street
+                    </td>
+
+                    <td style='padding:7px 12px;'>
+                        {$safeContactStreet}
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td style='padding:7px 12px;font-weight:bold;'>
+                        City
+                    </td>
+
+                    <td style='padding:7px 12px;'>
+                        {$safeContactCity}
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td style='padding:7px 12px;font-weight:bold;'>
+                        Province
+                    </td>
+
+                    <td style='padding:7px 12px;'>
+                        {$safeContactProvince}
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td style='padding:7px 12px;font-weight:bold;'>
+                        Postal
+                    </td>
+
+                    <td style='padding:7px 12px;'>
+                        {$safeContactPostalCode}
                     </td>
                 </tr>
 
@@ -1093,7 +1290,9 @@ try {
         "CONTACT DETAILS\n" .
         "------------------------------\n" .
 
-        "Name: {$name}\n" .
+        "First Name: {$firstName}\n" .
+
+        "Last Name: {$lastName}\n" .
 
         "Company: {$company}\n" .
 
@@ -1102,6 +1301,14 @@ try {
         "Contact Number: {$phone}\n" .
 
         "Best Time to Call: {$bestTimeFormatted}\n\n" .
+
+        "Street: {$contactStreet}\n" .
+
+        "City: {$contactCity}\n" .
+
+        "Province: {$contactProvince}\n" .
+
+        "Postal: {$contactPostalCode}\n\n" .
 
 
         "PROJECT & QUOTE DETAILS\n" .

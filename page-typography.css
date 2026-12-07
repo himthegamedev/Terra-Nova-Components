@@ -1,0 +1,38 @@
+/* Match the homepage roles after the individual page layout styles. */
+#main-content h1 {
+    font-size: var(--page-title-size);
+}
+
+#main-content h1 :is(.wp-hero-promise, .td-hero-promise) {
+    font-size: var(--subheading-size);
+}
+
+#main-content h2 {
+    font-size: var(--section-heading-size);
+}
+
+#main-content h3,
+#main-content .team-member h2 {
+    font-size: var(--card-heading-size);
+}
+
+#main-content h4,
+#main-content .wp-questions summary {
+    font-family: var(--heading-family);
+    font-size: var(--body-size);
+}
+
+#main-content p,
+#main-content .team-contact dd {
+    font-size: var(--body-size) !important;
+}
+
+#main-content .wp-button {
+    font-family: var(--heading-family);
+    font-size: var(--action-size);
+}
+
+#main-content .wp-text-link {
+    font-family: var(--heading-family);
+    font-size: 1rem;
+}
