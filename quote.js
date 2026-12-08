@@ -106,8 +106,17 @@
       ['Email',reviewValue('Email')],['Contact number',reviewValue('Phone')],
       ['Best time to call',reviewDate(reviewValue('Call time'),true)]
     ], (section) => editReview('contact',section));
+<<<<<<< Updated upstream
     const buildingIcon = {'Residential':'Images/residential.png','Commercial':'Images/commercial.png','Agricultural':'Images/farm.png'}[reviewValue('Building use')] || '';
     group('Building type', [['Type',reviewValue('Building use')]], (section) => editReview('building',section),'No building type selected.',buildingIcon);
+=======
+    group('Project & jobsite', [
+      ['Lot number',reviewValue('Lot number')],['Site address',reviewValue('Site address')],
+      ['City',reviewValue('City')],['Province',reviewValue('Province')],
+      ['Construction start',reviewDate(reviewValue('Construction start'))],
+      ['Additional notes, comments or directions',reviewValue('Project notes')]
+    ], (section) => editReview('project',section),'No project or jobsite details provided.');
+>>>>>>> Stashed changes
     products().forEach(product => {
       let rows = [];
       let icon = '';
@@ -131,13 +140,19 @@
       }
       group(product,rows,(section) => editReview(product,section),'No additional specifications provided. We’ll confirm the details with you.',icon);
     });
+<<<<<<< Updated upstream
     group('Project drawings', drawings.map((file,index) => ['Drawing ' + (index+1),file.name + ' (' + (file.size >= 1048576 ? (file.size/1048576).toFixed(1) + ' MB' : Math.max(1,Math.round(file.size/1024)) + ' KB') + ')']), (section) => editReview('drawings',section),'No drawings attached. You can add them before submitting.');
     group('Project & jobsite', [
       ['Construction start',reviewDate(reviewValue('Construction start'))],
       ['Site address',reviewValue('Site address')],['City',reviewValue('City')],['Province',reviewValue('Province')],['Lot number',reviewValue('Lot number')],
       ['Project notes',reviewValue('Project notes')],['Site / delivery notes',reviewValue('Site notes')]
     ], (section) => editReview('project',section),'No project or jobsite details provided.');
+=======
+    const buildingIcon = {'Residential':'Images/residential.png','Commercial':'Images/commercial.png','Agricultural':'Images/farm.png'}[reviewValue('Building use')] || '';
+    group('Building Use', [['Type',reviewValue('Building use')]], (section) => editReview('building',section),'No building use selected.',buildingIcon);
+>>>>>>> Stashed changes
     group('Delivery & installation', [['Delivery needed',reviewValue('Delivery')],['Installation inquiry',reviewValue('Inquire about Installation') ? 'Requested' : 'Not requested']], (section) => editReview('services',section));
+    group('Project drawings', drawings.map((file,index) => ['Drawing ' + (index+1),file.name + ' (' + (file.size >= 1048576 ? (file.size/1048576).toFixed(1) + ' MB' : Math.max(1,Math.round(file.size/1024)) + ' KB') + ')']), (section) => editReview('drawings',section),'No drawings attached. You can add them before submitting.');
   }
 
   // Disclosure state

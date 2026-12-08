@@ -134,15 +134,16 @@
   position: static;
   display: grid;
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr);
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: auto auto;
   grid-template-areas: "heading drawing" "summary drawing";
   align-items: stretch;
+  align-content: center;
   column-gap: 48px;
-  row-gap: 28px;
-  min-height: clamp(620px, calc(100svh - 80px), 820px);
-  padding-block: 56px;
+  row-gap: 24px;
+  min-height: 680px;
+  padding-block: clamp(48px, 6vw, 88px);
 }
-.truss-dark-page .td-hero-heading { grid-area: heading; align-self: end; position: relative; z-index: 1; }
+.truss-dark-page .td-hero-heading { grid-area: heading; align-self: center; position: relative; z-index: 1; }
 .truss-dark-page .td-responsive-hero h1 { margin: 0; font-size: clamp(3rem, 5.2vw, 4.65rem); line-height: 1.04; }
 .truss-dark-page .td-responsive-hero h1 .td-hero-product { font-size: 1em; font-weight: 800; margin: 0; color: #fff; }
 .truss-dark-page .td-responsive-hero h1 .td-hero-promise { font-size: .72em; font-weight: 600; color: #d7eaf2; margin-top: 16px; max-width: 12ch; line-height: 1.14; letter-spacing: -.025em; }
@@ -174,8 +175,23 @@
 .truss-dark-page .td-responsive-hero .rt-hero-toggle { color: #eaf5fa; }
 .truss-dark-page .td-responsive-hero .rt-hero-toggle:hover { color: var(--gold); }
 
+@media (min-width: 701px) {
+  .truss-dark-page .td-responsive-hero .wp-hero-layout {
+    transform: translateY(-28px);
+  }
+  .truss-dark-page .td-responsive-hero .rt-hero-morph {
+    margin-top: -70px;
+  }
+  .truss-dark-page .td-responsive-hero .rt-hero-stage,
+  .truss-dark-page .td-hero-art-zone {
+    min-height: clamp(380px, 48vh, 520px);
+    transform: translateY(-18px) scale(1.14);
+    transform-origin: center top;
+  }
+}
+
 @media (max-width: 1050px) {
-  .truss-dark-page .td-responsive-hero .wp-hero-layout { column-gap: 32px; padding-block: 44px; }
+  .truss-dark-page .td-responsive-hero .wp-hero-layout { column-gap: 32px; row-gap: 32px; padding-block: 44px; }
 }
 @media (max-width: 700px) and (orientation: portrait) {
   .truss-dark-page .td-responsive-hero .wp-hero-layout {

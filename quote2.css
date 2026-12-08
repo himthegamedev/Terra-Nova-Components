@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 body.quote2-page { background: #191919; color: #222; --quote2-red: #8e100b; }
 body.quote2-page .desktop-nav-link,
 body.quote2-page .mobile-menu-link,
@@ -48,3 +49,19 @@ body.quote2-page .desktop-nav-link:hover { color: var(--gold); }
 .quote2-confirmation-actions .quote2-submit { color: #fff; text-decoration: none; }
 @media (max-width: 680px) { .quote2-main { padding: 112px 14px 38px; } .quote2-grid { grid-template-columns: 1fr; } .quote2-measure { grid-template-columns: minmax(0, 1fr) 92px; } .quote2-diagram { width: 92px; } .quote2-image-dialog { padding: 26px 16px 18px; } .quote2-submit-row { align-items: flex-start; flex-direction: column; gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+=======
+/* Quote confirmation page layer. Shared foundations remain in style.css. */
+body.quote2-page { background: #191919; color: #222; }
+.quote2-page .desktop-nav-link, .quote2-page .mobile-menu-link, .quote2-page .desktop-quote-button, .quote2-page .contact-page { color: #fff; }
+.quote2-main { min-height: 42vh; padding: 148px 20px 72px; }
+.quote2-shell { max-width: 900px; margin: 0 auto; background: #fff; padding: clamp(24px, 5vw, 58px); box-shadow: 0 18px 60px rgba(0,0,0,.18); }
+.quote2-confirmation { text-align: center; }
+.quote2-confirmation-logo { width: min(220px, 70%); height: auto; margin: 0 auto 28px; }
+.quote2-kicker { color: var(--panel-red); font: 700 .74rem/1.4 'Plus Jakarta Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px; }
+.quote2-confirmation h1 { color: #272321; font-size: clamp(2.2rem, 6vw, 4.25rem); letter-spacing: -.05em; margin: 0 0 18px; }
+.quote2-confirmation-copy { max-width: 620px; margin: 0 auto 28px; color: #625e5b; }
+.quote2-confirmation-actions { display: flex; justify-content: center; }
+.quote2-submit { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; background: var(--panel-red); color: #fff; font: 700 1rem/1.2 'Montserrat', sans-serif; transition: background .2s ease, transform .2s ease; }
+.quote2-submit:hover { background: #a61010; transform: translateY(-2px); }
+@media (max-width: 767px) { .quote2-main { padding: 112px 20px 48px; } }
+>>>>>>> Stashed changes

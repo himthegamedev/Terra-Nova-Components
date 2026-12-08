@@ -21,29 +21,59 @@
   background: linear-gradient(90deg, #101010 9%, rgb(16 16 16 / 97%) 24%, rgb(16 16 16 / 83%) 40%, transparent 73%);
 }
 
-.ewp-hero-layout {
+.ewp-main .ewp-hero-layout {
   display: grid;
-  align-items: end;
-  min-height: clamp(490px, 73svh, 760px);
-  padding-block: clamp(48px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "support" "actions";
+  align-content: start;
+  align-items: start;
+  min-height: 680px;
+  padding-block: clamp(48px, 6vw, 88px);
 }
 
-.ewp-hero h1 {
-  font-size: clamp(3.5rem, 6.2vw, 6.25rem);
-  line-height: .97;
+.ewp-main .ewp-hero h1 {
+  grid-area: title;
+  margin: 0;
+  font-size: clamp(3rem, 5.2vw, 4.65rem);
+  line-height: 1.04;
 }
 
-.ewp-hero .wp-hero-copy > p {
+.ewp-main .ewp-hero .wp-hero-title {
+  color: #fff;
+  font-size: 1em;
+  font-weight: 800;
+}
+
+.ewp-main .ewp-hero h1 .wp-hero-promise {
+  color: #d7eaf2;
+  font-size: .72em;
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -.025em;
+  margin-top: 16px;
+  max-width: 12ch;
+}
+
+.ewp-main .ewp-hero .wp-hero-support {
+  grid-area: support;
+  max-width: min(41ch, 43vw);
+  margin-top: clamp(28px, 4vw, 52px);
+}
+
+.ewp-main .ewp-hero .wp-hero-support > p {
+  margin: 0;
   max-width: min(41ch, 43vw);
   color: #f1f1f1;
   line-height: 1.55;
 }
 
-.ewp-hero .wp-actions {
+.ewp-main .ewp-hero .wp-actions {
+  grid-area: actions;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 24px;
+  margin-top: 28px;
 }
 
 .ewp-main .wp-text-link { min-height: 44px; }
@@ -62,19 +92,23 @@
     background: linear-gradient(to bottom, transparent 15%, rgb(16 16 16 / 12%) 30%, rgb(16 16 16 / 86%) 51%, #101010 77%);
   }
 
-  .ewp-hero-layout {
+  .ewp-main .ewp-hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "support" "actions";
+    align-content: end;
     min-height: min(790px, calc(100svh - var(--mobile-nav-height)));
     padding-block: clamp(150px, 30svh, 260px) 30px;
   }
 
-  .ewp-hero h1 { font-size: clamp(3.1rem, 12vw, 5.5rem); }
-  .ewp-hero .wp-hero-copy > p { max-width: 42ch; }
-  .ewp-hero .wp-actions { gap: 6px 16px; }
+  .ewp-main .ewp-hero h1 { font-size: clamp(3.1rem, 12vw, 5.5rem); }
+  .ewp-main .ewp-hero .wp-hero-support { max-width: 42ch; margin-top: 24px; }
+  .ewp-main .ewp-hero .wp-hero-support > p { max-width: 42ch; }
+  .ewp-main .ewp-hero .wp-actions { gap: 6px 16px; }
 }
 
 @media (max-height: 540px) and (orientation: landscape) {
-  .ewp-hero-layout { min-height: 0; padding-block: 32px; }
-  .ewp-hero h1 { font-size: 3rem; }
+  .ewp-main .ewp-hero-layout { min-height: 0; padding-block: 32px; }
+  .ewp-main .ewp-hero h1 { font-size: 3rem; }
 }
 
 @media (max-width: 767px) {

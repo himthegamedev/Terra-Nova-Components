@@ -78,7 +78,13 @@
            HAMBURGER MENU
            ----------------------------------------------- */
 
+<<<<<<< Updated upstream
         if (hamburger && mobileMenu && !mobileMenu.hidden) {
+=======
+        /* Menu behavior is owned by the shared controller below. Keep this
+           function's quote-bar behavior without registering a second toggle. */
+        if (false && hamburger && mobileMenu && !mobileMenu.hidden) {
+>>>>>>> Stashed changes
 
             hamburger.addEventListener(
                 'click',
@@ -544,3 +550,56 @@ scrollReveal('.capabilities-content');
 scrollReveal('.slide');
 
 scrollReveal('.location-card');
+<<<<<<< Updated upstream
+=======
+
+/* Shared navigation enhancements live here so every page gets one controller. */
+(() => {
+    const toggle = document.getElementById('hamburger-button');
+    const menu = document.getElementById('mobile-menu');
+    if (!toggle || !menu) return;
+
+    const links = [...menu.querySelectorAll('.mobile-menu-link')];
+    const syncMenu = () => {
+        const isOpen = menu.classList.contains('open');
+        menu.inert = !isOpen;
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    };
+    const closeMenu = (returnFocus = false) => {
+        menu.classList.remove('open');
+        toggle.classList.remove('active');
+        syncMenu();
+        if (returnFocus) toggle.focus();
+    };
+    const openMenu = () => {
+        menu.classList.add('open');
+        toggle.classList.add('active');
+        syncMenu();
+    };
+
+    toggle.addEventListener('click', () => {
+        menu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    links.forEach(link => link.addEventListener('click', () => closeMenu()));
+    document.addEventListener('click', event => {
+        if (menu.classList.contains('open') && !menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.classList.contains('open')) closeMenu(true);
+    });
+    window.matchMedia('(min-width: 1051px)').addEventListener('change', event => {
+        if (event.matches) closeMenu();
+    });
+    syncMenu();
+
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.desktop-nav-link, .mobile-menu-link').forEach(link => {
+        const destination = new URL(link.href, window.location.href).pathname.split('/').pop();
+        if (destination === currentPage) {
+            link.setAttribute('aria-current', 'page');
+            link.classList.add('is-current');
+        }
+    });
+})();
+>>>>>>> Stashed changes

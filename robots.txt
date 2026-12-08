@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://terranovacomponents.ca/sitemap.xml

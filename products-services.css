@@ -20,7 +20,7 @@
 .products-services-page .wp-section { padding-block: var(--ps-section-space); }
 .products-services-page .wp-section-heading { gap: 8%; margin-bottom: 36px; }
 .products-services-page .wp-section-heading > * { min-width: 0; }
-.products-services-page .wp-main h2 { font-size: clamp(1.9rem, 3vw, 2.9rem); line-height: 1.2; }
+.products-services-page .wp-main h2 { font-size: clamp(1.9rem, 3vw, 2.9rem); line-height: 1.17; }
 .products-services-page .wp-main p { color: var(--wp-muted); }
 .products-services-page .wp-close p { color: #fff; }
 
@@ -28,9 +28,9 @@
 .ps-hero-content { padding-block: 48px 24px; }
 .ps-hero-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; }
 .ps-hero-intro { min-width: 0; }
-.ps-hero h1 { font-size: clamp(3rem, 4.8vw, 4.3rem); line-height: 1.08; letter-spacing: -.035em; margin: 0; }
+.ps-hero h1 { font-size: clamp(3rem, 5.2vw, 4.65rem); line-height: 1.04; letter-spacing: -.025em; font-weight: 800; margin: 0; }
 .ps-hero-intro > p { max-width: 48ch; margin-block: 24px; }
-.ps-build-types { margin: 0 0 28px; padding-left: 20px; color: var(--wp-muted); font-size: .95rem; line-height: 1.7; }
+.ps-build-types { margin: 0 0 28px; padding-left: 20px; color: var(--wp-muted); font-size: 1rem; line-height: 1.8; }
 .ps-build-types li + li { margin-top: 6px; }
 .wp-main .ps-hero-intro .ps-enquiry-note { font-size: .85rem !important; line-height: 1.65; max-width: 46ch; margin: 16px 0 0; }
 .ps-assembly { min-width: 0; }
@@ -139,7 +139,7 @@
   .ps-hero h1 {
     grid-column: 1 / -1;
     grid-row: 1;
-    font-size: clamp(2rem, 10.25vw, 3.5rem);
+    font-size: clamp(2.5rem, 11.2vw, 4rem);
     line-height: 1.04;
     letter-spacing: -.035em;
     text-wrap: initial;
@@ -196,34 +196,3 @@
   .ps-enquiry-steps { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Match the typography used by index.html through the shared style.css scale. */
-.products-services-page .wp-main { font-family: 'Plus Jakarta Sans', sans-serif; }
-.products-services-page .ps-hero h1 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.products-services-page .wp-main h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: var(--title-size);
-  font-weight: 700;
-  line-height: 1.2;
-}
-.products-services-page .wp-main p,
-.products-services-page .wp-main .ps-team-lead,
-.products-services-page .wp-main .ps-enquiry-note,
-.products-services-page .wp-main .ps-service-story p,
-.products-services-page .wp-main .ps-audience-paths p {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: var(--body-size) !important;
-  line-height: 1.55;
-}
-.products-services-page .ps-build-types { font-size: var(--body-size); line-height: 1.55; }
-.products-services-page .ps-service-story h2 { font-size: var(--ps-title-size); line-height: 1.35; }
-.products-services-page .ps-audience-paths h3,
-.products-services-page .ps-enquiry-steps h3 { font-size: 1.15rem; }
-@media(max-width:767px) {
-  .products-services-page .wp-main h2 { font-size: 1.4rem; line-height: 1.3; }
-  .products-services-page .ps-service-story h2 { font-size: var(--ps-title-size); }
-}
