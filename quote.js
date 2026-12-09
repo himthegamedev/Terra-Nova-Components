@@ -1,6 +1,3 @@
-
-
-
 // Quote form controller. Loaded with defer after the shared stylesheet.
 (() => {
   'use strict';
@@ -8,10 +5,23 @@
   const root = document.getElementById('tn-quote');
   if (!root) return;
   const form = root.querySelector('form');
+  const track = (eventName, parameters = {}) => {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, parameters);
+    } else if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({ event: eventName, ...parameters });
+    }
+  };
+  let formStarted = false;
+  const trackFormStart = () => {
+    if (formStarted) return;
+    formStarted = true;
+    track('quote_form_started', { page_location: window.location.href });
+  };
+  form.addEventListener('focusin', trackFormStart, { once: true });
   let activeReviewEdit = null;
-  let detailsExpanded = false;
-  let projectDetailsIncluded = false;
   const productDetailsIncluded = new Set();
+  const MAX_DRAWING_SIZE = 10 * 1024 * 1024;
   const products = () => [...root.querySelectorAll('[name="product"]:checked')].map(input => input.value);
   const error = root.querySelector('#form-error');
   const confirmation = root.querySelector('#confirmation');
@@ -34,12 +44,14 @@
   }
   function addDrawings(files) {
     let added = 0, rejected = 0;
+    let oversized = 0;
     [...files].forEach(file => {
-      if (!/\.(pdf|png|jpe?g)$/i.test(file.name)) {rejected++; return;}
+      if (!/\.pdf$/i.test(file.name)) {rejected++; return;}
+      if (file.size > MAX_DRAWING_SIZE) {oversized++; return;}
       if (!drawings.some(existing => existing.name === file.name && existing.size === file.size && existing.lastModified === file.lastModified)) {drawings.push(file); added++;}
     });
     showDrawings(); renderReview(); confirmation.hidden = true;
-    uploadStatus.textContent = added + ' file' + (added === 1 ? '' : 's') + ' added. ' + drawings.length + ' attached.' + (rejected ? ' Unsupported files skipped; choose PDF, JPG or PNG.' : '');
+    uploadStatus.textContent = added + ' file' + (added === 1 ? '' : 's') + ' added. ' + drawings.length + ' attached.' + (rejected ? ' Non-PDF files skipped.' : '') + (oversized ? ' Files over 10 MB skipped.' : '');
     fileInput.value = '';
   }
   root.querySelector('#choose-drawings').onclick = () => fileInput.click();
@@ -80,7 +92,7 @@
       const section = document.createElement('section'); section.className = 'review-group';
       const header = document.createElement('div'); header.className = 'review-group-heading';
       const heading = document.createElement('h2'); heading.textContent = title;
-      if (icon) {const image = document.createElement('img'); image.src = icon; image.alt = ''; image.className = 'review-product-icon' + (title === 'Building type' ? ' review-building-icon' : ''); heading.prepend(image);}
+      if (icon) {const image = document.createElement('img'); image.src = icon; image.alt = ''; image.className = 'review-product-icon' + (title === 'Building Use' ? ' review-building-icon' : ''); heading.prepend(image);}
       const button = document.createElement('button'); button.type = 'button'; button.className = 'review-edit'; button.textContent = 'Edit'; button.setAttribute('aria-label','Edit ' + title); button.onclick = () => edit(section);
       header.append(heading,button); section.append(header);
       const populated = rows.filter(row => row[1]);
@@ -102,21 +114,17 @@
       review.append(section);
     }
     group('Contact', [
-      ['Name',reviewValue('Full name')],['Company',reviewValue('Company')],
-      ['Email',reviewValue('Email')],['Contact number',reviewValue('Phone')],
-      ['Best time to call',reviewDate(reviewValue('Call time'),true)]
+      ['Company name',reviewValue('Company')],['First name',reviewValue('First name')],['Last name',reviewValue('Last name')],
+      ['Street',reviewValue('Contact street')],['City',reviewValue('Contact city')],['Province',reviewValue('Contact province')],['Postal',reviewValue('Contact postal code')],
+      ['Email address',reviewValue('Email')],['Phone number',reviewValue('Phone')],
+      ['Best time to call',reviewDate(reviewValue('Call time'),true)],
     ], (section) => editReview('contact',section));
-<<<<<<< Updated upstream
-    const buildingIcon = {'Residential':'Images/residential.png','Commercial':'Images/commercial.png','Agricultural':'Images/farm.png'}[reviewValue('Building use')] || '';
-    group('Building type', [['Type',reviewValue('Building use')]], (section) => editReview('building',section),'No building type selected.',buildingIcon);
-=======
     group('Project & jobsite', [
       ['Lot number',reviewValue('Lot number')],['Site address',reviewValue('Site address')],
       ['City',reviewValue('City')],['Province',reviewValue('Province')],
       ['Construction start',reviewDate(reviewValue('Construction start'))],
       ['Additional notes, comments or directions',reviewValue('Project notes')]
     ], (section) => editReview('project',section),'No project or jobsite details provided.');
->>>>>>> Stashed changes
     products().forEach(product => {
       let rows = [];
       let icon = '';
@@ -140,17 +148,8 @@
       }
       group(product,rows,(section) => editReview(product,section),'No additional specifications provided. We’ll confirm the details with you.',icon);
     });
-<<<<<<< Updated upstream
-    group('Project drawings', drawings.map((file,index) => ['Drawing ' + (index+1),file.name + ' (' + (file.size >= 1048576 ? (file.size/1048576).toFixed(1) + ' MB' : Math.max(1,Math.round(file.size/1024)) + ' KB') + ')']), (section) => editReview('drawings',section),'No drawings attached. You can add them before submitting.');
-    group('Project & jobsite', [
-      ['Construction start',reviewDate(reviewValue('Construction start'))],
-      ['Site address',reviewValue('Site address')],['City',reviewValue('City')],['Province',reviewValue('Province')],['Lot number',reviewValue('Lot number')],
-      ['Project notes',reviewValue('Project notes')],['Site / delivery notes',reviewValue('Site notes')]
-    ], (section) => editReview('project',section),'No project or jobsite details provided.');
-=======
     const buildingIcon = {'Residential':'Images/residential.png','Commercial':'Images/commercial.png','Agricultural':'Images/farm.png'}[reviewValue('Building use')] || '';
     group('Building Use', [['Type',reviewValue('Building use')]], (section) => editReview('building',section),'No building use selected.',buildingIcon);
->>>>>>> Stashed changes
     group('Delivery & installation', [['Delivery needed',reviewValue('Delivery')],['Installation inquiry',reviewValue('Inquire about Installation') ? 'Requested' : 'Not requested']], (section) => editReview('services',section));
     group('Project drawings', drawings.map((file,index) => ['Drawing ' + (index+1),file.name + ' (' + (file.size >= 1048576 ? (file.size/1048576).toFixed(1) + ' MB' : Math.max(1,Math.round(file.size/1024)) + ' KB') + ')']), (section) => editReview('drawings',section),'No drawings attached. You can add them before submitting.');
   }
@@ -228,7 +227,7 @@
     let firstInvalid;
     contactFields.forEach(input => {
       if (input.checkValidity()) {clearInvalid(input); return;}
-      const messages = {'Full name':'Enter your name.','Email':'Enter a valid email address, such as name@example.com.','Phone':'Enter a contact number.'};
+      const messages = {'First name':'Enter your first name.','Last name':'Enter your last name.','Email':'Enter a valid email address, such as name@example.com.','Phone':'Enter a contact number.'};
       markInvalid(input,messages[input.name] || 'Complete this field.');
       firstInvalid ||= input;
     });
@@ -255,24 +254,8 @@
       draw();
     };
   });
-  const detailsToggle = root.querySelector('#toggle-details');
   const additionalDetails = root.querySelector('#additional-details');
   const reviewSection = root.querySelector('#quote-review');
-  detailsToggle.onclick = () => {
-    detailsExpanded = !detailsExpanded;
-    additionalDetails.hidden = !detailsExpanded;
-    if (detailsExpanded) projectDetailsIncluded = true;
-    additionalDetails.disabled = !projectDetailsIncluded;
-    detailsToggle.setAttribute('aria-expanded', String(detailsExpanded));
-    detailsToggle.innerHTML = (detailsExpanded ? 'Hide Project &amp; Jobsite Details (optional)' : 'Add More Project &amp; Jobsite Details (optional)') + ' <span aria-hidden="true">' + (detailsExpanded ? '−' : '+') + '</span>';
-    confirmation.hidden = true;
-    draw();
-    if (detailsExpanded) {
-      additionalDetails.classList.remove('field-enter');
-      void additionalDetails.offsetWidth;
-      additionalDetails.classList.add('field-enter');
-    } else additionalDetails.classList.remove('field-enter');
-  };
   // Review navigation and editing
   const entry = root.querySelector('#quote-entry');
   const pageHeader = root.querySelector('.sheet > header');
@@ -341,14 +324,12 @@
       showDrawings();
     } else {
       if (products().includes(edit.target)) productDetailsIncluded.add(edit.target);
-      if (edit.target === 'project') projectDetailsIncluded = true;
       edit.editor.querySelectorAll('input,select,textarea').forEach(clearInvalid);
     }
     edit.placements.forEach(({node,placeholder,hidden,disabled}) => {
       placeholder.replaceWith(node); node.hidden = hidden;
       if (node.tagName === 'FIELDSET') node.disabled = disabled;
     });
-    additionalDetails.disabled = !projectDetailsIncluded;
     activeReviewEdit = null;
     root.querySelector('#submit-quote').disabled = false;
     confirmation.hidden = true;
@@ -362,6 +343,7 @@
 
   root.querySelector('#review-request').onclick = () => {
     if (!valid()) return;
+    track('quote_reviewed', { page_location: window.location.href });
     renderReview(); entry.hidden = true; pageHeader.hidden = true;
     reviewSection.hidden = false; confirmation.hidden = true;
     history.pushState({quoteReview:true},'', '#review');
@@ -372,6 +354,15 @@
   });
 
   form.addEventListener('change', event => {
+    if (event.target.matches('[name="product"]')) {
+      const toggle = [...root.querySelectorAll('[data-product-toggle]')].find(button => button.dataset.productToggle === event.target.value);
+      if (toggle && event.target.checked) {
+        const productLabel = {'Roof Trusses':'Roof Truss','Wall Panels':'Wall Panel','EWP/Floors':'EWP/Floor'}[event.target.value];
+        productDetailsIncluded.add(event.target.value);
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.textContent = 'Hide ' + productLabel + ' details';
+      }
+    }
     confirmation.hidden = true;
     draw();
   });
@@ -488,14 +479,9 @@ form.addEventListener('submit', async event => {
     }
 
 
-    // Successful submission
-    renderReview();
-
-    confirmation.hidden = false;
-
-    if (!confirmation.open) {
-      confirmation.showModal();
-    }
+    // Successful submission: go directly to the current thank-you page.
+    track('quote_submitted', { page_location: window.location.href });
+    window.location.assign('quote-thank-you.html?form=quote');
 
 
   } catch (submissionError) {
@@ -509,6 +495,11 @@ form.addEventListener('submit', async event => {
     error.textContent =
       submissionError.message ||
       'We could not send your quote request. Please try again.';
+
+    track('quote_submission_error', {
+      page_location: window.location.href,
+      error_message: submissionError.message || 'unknown_error'
+    });
 
     error.hidden = false;
 

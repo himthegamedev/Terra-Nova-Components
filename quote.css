@@ -1119,6 +1119,56 @@ body.quote-page .mobile-menu[hidden] {
   margin: 0 auto;
 }
 
+#tn-quote .quote-confirmation {
+  max-width: 760px;
+  padding: clamp(48px, 8vw, 104px) clamp(24px, 7vw, 96px);
+  text-align: center;
+}
+
+#tn-quote .quote-confirmation .review-brand-logo {
+  margin-bottom: 36px;
+}
+
+#tn-quote .quote-confirmation-kicker {
+  color: var(--sub);
+  font-family: Montserrat,sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+#tn-quote .quote-confirmation h1 {
+  margin: 0 0 18px;
+}
+
+#tn-quote .quote-confirmation-copy {
+  margin: 0 auto;
+  max-width: 52ch;
+}
+
+#tn-quote .quote-confirmation-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  justify-content: center;
+  margin-top: 34px;
+}
+
+#tn-quote .quote-confirmation-actions a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+#tn-quote .quote-confirmation-actions a.primary {
+  color: var(--paper);
+  display: inline-block;
+  padding: 14px 22px;
+  text-decoration: none;
+}
+
 @media(max-width:480px) {
   #tn-quote .confirmation-content {
     padding: 24px;

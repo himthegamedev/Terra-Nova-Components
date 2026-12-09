@@ -78,13 +78,9 @@
            HAMBURGER MENU
            ----------------------------------------------- */
 
-<<<<<<< Updated upstream
-        if (hamburger && mobileMenu && !mobileMenu.hidden) {
-=======
         /* Menu behavior is owned by the shared controller below. Keep this
            function's quote-bar behavior without registering a second toggle. */
         if (false && hamburger && mobileMenu && !mobileMenu.hidden) {
->>>>>>> Stashed changes
 
             hamburger.addEventListener(
                 'click',
@@ -550,8 +546,6 @@ scrollReveal('.capabilities-content');
 scrollReveal('.slide');
 
 scrollReveal('.location-card');
-<<<<<<< Updated upstream
-=======
 
 /* Shared navigation enhancements live here so every page gets one controller. */
 (() => {
@@ -602,4 +596,3 @@ scrollReveal('.location-card');
         }
     });
 })();
->>>>>>> Stashed changes

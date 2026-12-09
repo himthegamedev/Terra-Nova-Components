@@ -1,29 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<<<<<<< Updated upstream
-    <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-    <meta
-        name="description"
-        content="Ontario wall panels, roof trusses and EWP packages for residential, agricultural and commercial construction. Terra Nova Components serves Ottawa, Kingston, London, Toronto, the GTA and beyond."
-    >
-    <title>Get a Quote | Terra Nova Components</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="quote.css">
-    <script src="scripts.js" defer></script>
-    <script src="quote.js" defer></script>
-=======
 <meta charset="UTF-8">
 <link rel="icon" href="Images/tnc-logo.ico" type="image/x-icon">
 <meta
@@ -46,177 +23,117 @@
 <script src="scripts.js" defer></script>
 <script src="quote.js" defer>
 </script>
->>>>>>> Stashed changes
 </head>
-
 <body class="quote-page">
-    <header class="Nav" id="top">
-        <a
-            href="index.html#home"
-            class="logo-button"
-        >
-            <img
-                src="Images/terra-nova-logo--header.png"
-                class="nav-logo"
-                alt="Terra Nova Components"
-            >
-        </a>
-
-        <!-- Desktop links return visitors to matching home-page sections. -->
-        <div class="desktop-nav-actions">
-            <a
-                href="products-services.html"
-                class="desktop-nav-link"
-            >
-                Products &amp; Services
-            </a>
-            <a
-                href="index.html#gallery-header"
-                class="desktop-nav-link"
-            >
-                Why Choose Us?
-            </a>
-            <a
-                href="index.html#careers"
-                class="desktop-nav-link"
-            >
-                Now Hiring!
-            </a>
-            <a
-                href="index.html#locations"
-                class="desktop-nav-link"
-            >
-                Locations
-            </a>
-            <a
-                href="contact.html"
-                class="desktop-nav-link"
-            >
-                Contact Us
-            </a>
-            <a
-                href="quote.html"
-                class="desktop-quote-button"
-            >
-                GET A QUOTE
-            </a>
-        </div>
-
-        <!-- Opens the mobile menu when desktop links are hidden. -->
-        <button
-            class="hamburger-button"
-            id="hamburger-button"
-            type="button"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </header>
-
-    <!-- Mobile links use the same destinations as the desktop navigation. -->
-    <nav
-        class="mobile-menu"
-        id="mobile-menu"
-        hidden
-        inert
-    >
-        <a
-            href="index.html#home"
-            class="mobile-menu-link"
-        >
-            HOME
-        </a>
-        <a
-            href="products-services.html"
-            class="mobile-menu-link"
-        >
-            CAPABILITIES
-        </a>
-        <a
-            href="index.html#products"
-            class="mobile-menu-link"
-        >
-            PRODUCTS
-        </a>
-        <a
-            href="index.html#gallery-header"
-            class="mobile-menu-link"
-        >
-            WHY CHOOSE US
-        </a>
-        <a
-            href="index.html#locations"
-            class="mobile-menu-link"
-        >
-            LOCATIONS
-        </a>
-        <a
-            href="index.html#careers"
-            class="mobile-menu-link"
-        >
-            NOW HIRING!
-        </a>
-        <a
-            href="contact.html"
-            class="mobile-menu-link"
-        >
-            CONTACT US
-        </a>
-    </nav>
-
-    <!-- Multi-step quote form and request review. -->
-    <main class="quote-main">
-<div id="tn-quote">
-    <div class="sheet">
-        <header>
-            <img
-                class="review-brand-logo"
-                src="Images/logo3.svg"
-                alt="Terra Nova Components"
-            >
-            <h1>Get a Quote</h1>
-            <p>
-                Tell us what you need. Share the project drawing, add
-                details you know; our expert team can help with the rest.
-            </p>
-        </header>
-        <p id="form-error" role="alert" hidden></p>
-        <form novalidate>
-            <div id="quote-entry">
-                <section data-panel="0">
-<h2>Your contact details</h2>
+<header class="Nav">
+    <a href="index.html#home" class="logo-button">
+        <img src="Images/terra-nova-logo--header.png" class="nav-logo" alt="Terra Nova Components">
+    </a>
+    <div class="desktop-nav-actions">
+        <a href="roof-trusses.html" class="desktop-nav-link">Roof Trusses</a>
+        <a href="wall-panels.html" class="desktop-nav-link">Wall Panels</a>
+        <a href="ewp-floor-systems.html" class="desktop-nav-link">EWP Floors</a>
+        <a href="contact.html#main-content" class="desktop-nav-link">Our Team</a>
+        <a href="quote.html" class="desktop-quote-button">GET A QUOTE</a>
+    </div>
+    <button class="hamburger-button" id="hamburger-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+    </button>
+</header>
+<!-- =====================================================
+     MOBILE MENU
+     ===================================================== -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Main navigation">
+    <a href="roof-trusses.html" class="mobile-menu-link">ROOF TRUSSES</a>
+    <a href="wall-panels.html" class="mobile-menu-link">WALL PANELS</a>
+    <a href="ewp-floor-systems.html" class="mobile-menu-link">EWP FLOORS</a>
+    <a href="contact.html#main-content" class="mobile-menu-link">OUR TEAM</a>
+</nav>
+<main class="quote-main">
+<div id="tn-quote" >
+<div class="sheet">
+<header>
+<img class="review-brand-logo" src="Images/tn-logo-stacked.png" alt="Terra Nova Components">
+<h1>Get a Quote</h1>
+<p>Tell us what you need. Share the project drawing, add details you know; our expert team can help with the rest.<br><strong>Please fill in as many fields as possible so that we can provide you with an accurate quote!</strong></p>
+</header>
+<p id="form-error" role="alert" hidden>
+</p>
+<form novalidate>
+<div id="quote-entry">
+<section data-panel="0">
+<h2>Your Contact Details</h2>
 <div class="grid">
-<label>Name *<input name="Full name" required autocomplete="name">
+<label>Company Name (optional)<input name="Company" autocomplete="organization">
 </label>
-<label>Company name (optional)<input name="Company" autocomplete="organization">
+<label>First Name *<input name="First name" required autocomplete="given-name">
 </label>
-<label>Email *<input name="Email" required type="email" inputmode="email" autocapitalize="none" autocomplete="email">
+<label>Last Name *<input name="Last name" required autocomplete="family-name">
 </label>
-<label>Contact number *<input name="Phone" required type="tel" inputmode="tel" autocomplete="tel">
+<label class="full">Street<input name="Contact street" autocomplete="street-address">
 </label>
-<label>Best time to call (optional)<input name="Call time" type="datetime-local">
+<label>City<input name="Contact city" autocomplete="address-level2">
+</label>
+<label>Province<select name="Contact province" autocomplete="address-level1">
+<option>Alberta</option>
+<option>British Columbia</option>
+<option>Manitoba</option>
+<option>New Brunswick</option>
+<option>Newfoundland and Labrador</option>
+<option>Northwest Territories</option>
+<option>Nova Scotia</option>
+<option>Nunavut</option>
+<option selected>Ontario</option>
+<option>Prince Edward Island</option>
+<option>Quebec</option>
+<option>Saskatchewan</option>
+<option>Yukon</option>
+</select>
+</label>
+<label>Postal<input name="Contact postal code" autocomplete="postal-code" placeholder="A1A 1A1">
+</label>
+<label>Email Address *<input name="Email" required type="email" inputmode="email" autocapitalize="none" autocomplete="email">
+</label>
+<label>Phone Number *<input name="Phone" required type="tel" inputmode="tel" autocomplete="tel">
+</label>
+<label>Best Time to Call (optional)<input name="Call time" type="datetime-local">
 </label>
 </div>
-<h2>What would you like quoted?</h2>
-<fieldset class="building-use">
-<legend>Building Type:</legend>
-<div class="choices">
-<label class="choice">
-<input type="radio" name="Building use" value="Residential">
-<img class="product-choice-icon" src="Images/residential.png" alt="" aria-hidden="true">Residential</label>
-<label class="choice">
-<input type="radio" name="Building use" value="Commercial">
-<img class="product-choice-icon" src="Images/commercial.png" alt="" aria-hidden="true">Commercial</label>
-<label class="choice">
-<input type="radio" name="Building use" value="Agricultural">
-<img class="product-choice-icon" src="Images/farm.png" alt="" aria-hidden="true">Agricultural</label>
-<label class="choice">
-<input type="radio" name="Building use" value="Other">Other</label>
+<h2 class="additional-details-title" id="additional-details-heading">Your Project/Jobsite Details</h2>
+<fieldset id="additional-details">
+<legend class="visually-hidden">Your Project/Jobsite Details</legend>
+<section data-panel="1">
+<p>Tell us more about your project and the jobsite.</p>
+<div class="grid">
+<label>Site Lot Number #<input name="Lot number">
+</label>
+<label class="full">Project / site street address<input name="Site address" placeholder="Street address">
+</label>
+<label>City<input name="City">
+</label>
+<label>Province<select name="Province">
+<option>Alberta</option>
+<option>British Columbia</option>
+<option>Manitoba</option>
+<option>New Brunswick</option>
+<option>Newfoundland and Labrador</option>
+<option>Northwest Territories</option>
+<option>Nova Scotia</option>
+<option>Nunavut</option>
+<option selected>Ontario</option>
+<option>Prince Edward Island</option>
+<option>Quebec</option>
+<option>Saskatchewan</option>
+<option>Yukon</option>
+</select>
+</label>
+<label>Approximate Construction start<input name="Construction start" type="date">
+<small>Leave blank if the date is not yet known.</small>
+</label>
 </div>
+</section>
 </fieldset>
+<h2>What would you like quoted?</h2>
 <h3>Products:</h3>
 <p>Select one or more products.</p>
 <div class="choices">
@@ -435,62 +352,25 @@
 </fieldset>
 </div>
 </div>
+<fieldset class="building-use">
+<legend>Building Use:</legend>
+<div class="choices">
+<label class="choice">
+<input type="radio" name="Building use" value="Residential">
+<img class="product-choice-icon" src="Images/residential.png" alt="" aria-hidden="true">Residential</label>
+<label class="choice">
+<input type="radio" name="Building use" value="Commercial">
+<img class="product-choice-icon" src="Images/commercial.png" alt="" aria-hidden="true">Commercial</label>
+<label class="choice">
+<input type="radio" name="Building use" value="Agricultural">
+<img class="product-choice-icon" src="Images/farm.png" alt="" aria-hidden="true">Agricultural</label>
+<label class="choice">
+<input type="radio" name="Building use" value="Other">Other</label>
+</div>
+</fieldset>
 <div class="note" id="selection" aria-live="polite">
 </div>
-<h2 id="drawing-upload-heading">Attach project drawings (optional)</h2>
-<div class="upload" id="drawing-drop-zone" role="group" aria-labelledby="drawing-upload-heading">
-<p>Drag and drop your drawings here, or choose files.</p>
-<button type="button" id="choose-drawings">Choose files</button>
-<input id="drawing-files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg" aria-label="Attach project drawings">
-<small>Drawings should be pdf format.</small>
-</div>
-<div id="upload-status" class="upload-status" role="status" aria-live="polite">
-</div>
-<ul id="drawing-attachments" class="attachment-list" aria-label="Attached drawings">
-</ul>
-</section>
-<div class="additional-details-header">
-<h2>
-<button type="button" id="toggle-details" aria-expanded="false" aria-controls="additional-details">Add More Project &amp; Jobsite Details (optional) <span aria-hidden="true">+</span>
-</button>
-</h2>
-</div>
-<fieldset id="additional-details" hidden disabled>
-<legend class="visually-hidden">Optional building use and jobsite details</legend>
-<section data-panel="1">
-<h2>Your project &amp; jobsite details</h2>
-<p>Tell us more about your project and the jobsite.</p>
-<label>
-<span class="project-notes-heading">Additional project notes (optional)</span>
-<textarea name="Project notes" rows="2">
-</textarea>
-</label>
-</section>
-<section data-panel="2">
-<h3>Jobsite details</h3>
-<p>These details apply to all selected products.</p>
-<div class="grid">
-<label>Approximate construction start<input name="Construction start" type="date">
-<small>Leave blank if the date is not yet known.</small>
-</label>
-<label class="full">Project / site street address<input name="Site address" placeholder="Street address">
-</label>
-<label>City<input name="City">
-</label>
-<label>Province<select name="Province">
-<option>Ontario</option>
-<option>Quebec</option>
-<option>Other</option>
-</select>
-</label>
-<label>Lot number (optional)<input name="Lot number">
-</label>
-</div>
-<label>Site access or delivery notes (optional)<textarea name="Site notes" rows="2">
-</textarea>
-</label>
-</section>
-</fieldset>
+<h3>Delivery &amp; Installation Options</h3>
 <div id="quote-services" class="grid">
 <label>Delivery needed?<select name="Delivery">
 <option selected>Yes</option>
@@ -503,20 +383,37 @@
 <input type="checkbox" name="Inquire about Installation">Inquire about Installation</label>
 </div>
 </div>
+<h2 id="drawing-upload-heading">Attach PDF of Your Plans (10 MB Max)</h2>
+<div class="upload" id="drawing-drop-zone" role="group" aria-labelledby="drawing-upload-heading">
+<p>Drag and drop your PDF plans here, or choose a file.</p>
+<button type="button" id="choose-drawings">Choose files</button>
+<input id="drawing-files" type="file" multiple accept=".pdf,application/pdf" aria-label="Attach PDF of Your Plans (10 MB Max)">
+<small>PDF only. Maximum 10 MB per file.</small>
+</div>
+<div id="upload-status" class="upload-status" role="status" aria-live="polite">
+</div>
+<ul id="drawing-attachments" class="attachment-list" aria-label="Attached drawings">
+</ul>
+</section>
+<label>
+<span class="project-notes-heading">Additional Notes, Comments or Directions (optional)</span>
+<textarea name="Project notes" rows="2">
+</textarea>
+</label>
 <footer>
 <button type="button" id="review-request" class="primary">Review & submit</button>
 
 </footer>
 </div>
 <section data-panel="3" id="quote-review" hidden>
-<img class="review-brand-logo" src="Images/logo3.svg" alt="Terra Nova Components">
+<img class="review-brand-logo" src="Images/tn-logo-stacked.png" alt="Terra Nova Components">
 <h1 tabindex="-1">Review your request</h1>
 <p>Check your contact information, selected products, drawings and jobsite details before submitting.</p>
 <div id="review">
 </div>
 <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-copy">
 <div class="confirmation-content">
-<img class="review-brand-logo" src="Images/logo2.png" alt="Terra Nova Components">
+<img class="review-brand-logo" src="Images/tn-logo-stacked.png" alt="Terra Nova Components">
 <h2 id="confirmation-title">Thank You!</h2>
 <p id="confirmation-copy">Your request for quote has been submitted. Our team of experts will review your project information and will be in contact with you.</p>
 <p>We look forward to working with you.</p>
@@ -529,7 +426,6 @@
 </div>
 </div>
 </main>
-<!-- Company contact details and facility addresses. -->
 <section
     id="contact-page"
     class="contact-page"
@@ -537,51 +433,6 @@
 
     <div class="redbox">
 
-<<<<<<< Updated upstream
-        <div class="contact-intro">
-            <a href="contact.html"><h2>Contact Us</h2></a>
-
-            <p>
-                Our experts are ready to listen to your needs, provide
-                tailored recommendations, and deliver high quality
-                components.
-            </p>
-            <h3>
-                General Inquiries
-            </h3>
-            <p class="body-text">
-                <strong>Email:</strong>
-                <a href="mailto:info@terranovatruss.com">
-                        info@terranovatruss.com
-                </a>
-            </p>
-        </div>
-
-        <div class="contact">
-            <div
-                class="contact-details location-addresses"
-                id="facility-locations"
-            >
-                <p class="body-text">
-                    <strong>
-                        Kingston
-                    </strong>
-                    <br>
-                    2602 Perth Road
-                    <br>
-                    Glenburnie, ON
-                    <br>
-                    K0H 1S0
-                    <br>
-                    <a href="https://goo.gl/maps/9WG1nfvCQ7fbisFT8">View directions to Kingston</a>
-                    <br>
-                    <span class="location-phone">Kingston: <a href="tel:+16135465850">613-546-5850</a></span>
-                    <br>
-                    <span class="location-phone">Ottawa: <a href="tel:+16138134549">613-813-4549</a></span>
-                    <br>
-                    <span class="location-phone">Oshawa: <a href="tel:+12893162039">289-316-2039</a></span>
-                </p>
-=======
 
         <!-- CONTACT CONTENT -->
 
@@ -637,97 +488,50 @@
 
                     <section class="footer-location">
                 <h3 class="card-heading">Smith Falls - Ottawa</h3>
->>>>>>> Stashed changes
 
                 <p class="body-text">
-                    <strong>
-                        <a href="thorndale.html">Thorndale - London</a>
-                    </strong>
-                    <br>
-                    16783 Thorndale Road
-                    <br>
-                    Thorndale, ON
-                    <br>
-                    N0M 2P0
-                    <br>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=16783+Thorndale+Road+Thorndale+ON+N0M+2P0">View directions to Thorndale</a>
-                    <br>
-                    <span class="location-phone">London: <a href="tel:+15194611180">519-461-1180</a></span>
-                </p>
 
-                <p class="body-text">
-                    <strong>
-                        Brockville
-                    </strong>
-                    <br>
-                    3009 County Road 29
-                    <br>
-                    Brockville, ON
-                    <br>
-                    K6V 5T7
-                    <br>
-                    <a href="https://goo.gl/maps/1K5VJktgvz524HxZ8">View directions to Brockville</a>
-                    <br>
-                    <span class="location-phone">Brockville: <a href="tel:+16133422388">613-342-2388</a></span>
-                </p>
-
-                <p class="body-text">
-                    <strong>
-                        Smith Falls - Ottawa
-                    </strong>
-                    <br>
                     123 Poonamalie Road
+
                     <br>
+
                     Smiths Falls, ON
+
                     <br>
+
                     K7A 5B8
-                    <br>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=123+Poonamalie+Road+Smiths+Falls+ON+K7A+0E8">View directions to Smith Falls</a>
-                    <br>
-                    <span class="location-phone">Smiths Falls: <a href="tel:+16132567070">613-256-7070</a></span>
-                    <br>
-                    <span class="location-phone">Ottawa: <a href="tel:+16138134549">613-813-4549</a></span>
+
                 </p>
-            </div>
 
-            <div class="contact-info-column">
-                <div class="contact-information">
-                    <img
-                        src="Images/logo4.png"
-                        class="contact-logo"
-                        alt="Terra Nova Components"
-                    >
-                    <p class="body-text">
-                            For over 40 years, we have been building high-quality,
-                            precision-engineered building components.
-                        </p>
+                <p class="body-text"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=123+Poonamalie+Road+Smiths+Falls+ON+K7A+5B8">View directions to Smith Falls</a></p>
+                <p class="body-text">Smith Falls: <a href="tel:+16132567070">613-256-7070</a></p>
+                 Ottawa: <a href="tel:+16138134549">613-813-4549</a><br>
+                    </section>
 
-                    <div class="footer-quote-card">
-                        <h3>Get a Quote</h3>
-
+                    <section class="footer-location">
+                        <h3 class="card-heading">Brockville</h3>
                         <p class="body-text">
-                            Let's discuss your project and
-                            receive a personalized quote for your wall panels,
-                            roof trusses, and EWP floor system needs.
+                            <!-- PO Box 73<br> — retained pending client confirmation. -->
+                            3009 County Road 29<br>
+                            Brockville, ON <br>
+                            K6V 5T7
                         </p>
-                        <a
-                            class="contact-cta"
-                            href="quote.html"
-                        >
-                            GET A QUOTE
-                        </a>
-                    </div>
+                        <p class="body-text"><a href="https://goo.gl/maps/1K5VJktgvz524HxZ8">View directions to Brockville</a></p>
+                        <p class="body-text">Brockville: <a href="tel:+16133422388">613-342-2388</a></p>
+                    </section>
                 </div>
 
+                <p class="supporting-text">
+                    © 2026 Terra Nova Components.
+                    All rights reserved.
+                </p>
+
             </div>
 
-            <p class="supporting-text contact-copyright">
-                © 2026 Terra Nova Components.
-                All rights reserved.
-            </p>
-
         </div>
+
     </div>
+
 </section>
 </body>
 </html>
